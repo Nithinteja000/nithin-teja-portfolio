@@ -18,7 +18,7 @@ export function HeroVisualShell({
       fallback={
         <div
           aria-hidden="true"
-          className="h-full w-full bg-[radial-gradient(circle_at_72%_32%,rgba(117,76,255,0.32),transparent_48%),radial-gradient(circle_at_24%_74%,rgba(0,217,255,0.22),transparent_46%),linear-gradient(180deg,#0A0A0D_0%,#12121A_100%)]"
+          className="h-full w-full bg-[radial-gradient(circle_at_72%_32%,rgba(223,200,168,0.22),transparent_48%),radial-gradient(circle_at_24%_74%,rgba(156,122,84,0.18),transparent_46%),linear-gradient(180deg,#1E1A16_0%,#2B251F_100%)]"
         />
       }
     >

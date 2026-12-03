@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -37,9 +37,9 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,background-color,border-color] duration-150 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[padding,background-color,border-color,box-shadow] duration-300 ease-out ${
         scrolled
-          ? 'border-b border-white/10 bg-[#04080F]/92 py-3 shadow-[0_8px_24px_rgba(0,0,0,0.4)]'
+          ? 'border-b border-white/14 bg-[#1E1A16]/94 py-3 backdrop-blur-md shadow-[0_8px_24px_rgba(14,11,8,0.38)]'
           : 'bg-transparent py-5'
       }`}
     >
@@ -51,7 +51,7 @@ export function Navbar() {
           href="/"
           prefetch
           onClick={() => trackEvent('navigation_clicked', { target: 'home-logo' })}
-          className="font-display text-sm sm:text-base font-bold tracking-[0.16em] text-[#F1F5F9] hover:text-[#38BDF8] transition-colors duration-100"
+          className="font-display text-base sm:text-lg font-medium tracking-[0.14em] text-white hover:text-[#E6D5BE] transition-colors duration-150"
           data-cursor="EXPLORE"
         >
           {SITE_CONFIG.brandName}
@@ -70,15 +70,19 @@ export function Navbar() {
                     trackEvent('navigation_clicked', { target: item.href })
                   }
                   aria-current={active ? 'page' : undefined}
-                  className={`relative whitespace-nowrap font-mono-label text-[11px] xl:text-xs uppercase tracking-[0.14em] transition-colors duration-100 ${
+                  className={`relative whitespace-nowrap font-mono-label text-[11px] xl:text-xs uppercase tracking-[0.14em] transition-colors duration-150 ${
                     active
-                      ? 'text-[#38BDF8]'
-                      : 'text-[#F1F5F9]/75 hover:text-[#F1F5F9]'
+                      ? 'text-white font-medium'
+                      : 'text-white/75 hover:text-white'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
+                    <motion.span
+                      layoutId="navbar-active-indicator"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] rounded-full bg-white"
+                    />
                   )}
                 </Link>
               </li>
@@ -94,11 +98,11 @@ export function Navbar() {
               trackEvent('navigation_clicked', { target: 'nav-cta-collaborate' })
             }
             data-cursor="LET'S BUILD TOGETHER"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#081526]/85 px-4 py-2 font-mono-label text-xs uppercase tracking-[0.14em] text-white backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition-[transform,background-color,border-color,box-shadow] duration-100 hover:-translate-y-0.5 active:scale-[0.97] hover:border-[#4ADE80]/80 hover:bg-[#071A0E]/90 hover:shadow-[0_0_18px_rgba(74,222,128,0.3)]"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#2B251F]/88 px-4 py-2 font-mono-label text-xs uppercase tracking-[0.14em] text-white backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-[transform,background-color,border-color] duration-150 hover:-translate-y-0.5 active:scale-[0.97] hover:border-white/70 hover:bg-[#3C362F]"
           >
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80]"
+              className="h-1.5 w-1.5 rounded-full bg-[#DFC8A8]"
             />
             Let&apos;s Collaborate
           </Link>
@@ -109,7 +113,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#081526]/85 text-[#F1F5F9] hover:border-[#38BDF8] active:scale-[0.95] transition-transform duration-100"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#2B251F]/90 text-white hover:border-[#DFC8A8] active:scale-[0.95] transition-transform duration-100"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -124,12 +128,12 @@ export function Navbar() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#04080F]/98 px-6 pt-24 pb-8 backdrop-blur-2xl lg:hidden overflow-y-auto"
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#1E1A16]/98 px-6 pt-24 pb-8 lg:hidden overflow-y-auto"
           >
             <div className="space-y-8">
               <div>
-                <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#94A3B8] mb-4">
+                <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#EAE7E1] mb-4">
                   Core Navigation
                 </p>
                 <ul className="space-y-3">
@@ -140,8 +144,8 @@ export function Navbar() {
                         <Link
                           href={item.href}
                           onClick={() => setOpenForPath(null)}
-                          className={`block font-display text-2xl font-bold tracking-tight ${
-                            active ? 'text-[#38BDF8]' : 'text-[#F1F5F9]'
+                          className={`block font-display text-2xl font-medium tracking-tight ${
+                            active ? 'text-[#DFC8A8]' : 'text-white'
                           }`}
                         >
                           {item.label}
@@ -153,7 +157,7 @@ export function Navbar() {
               </div>
 
               <div>
-                <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#94A3B8] mb-3">
+                <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#EAE7E1] mb-3">
                   Explore Deeper
                 </p>
                 <ul className="grid grid-cols-2 gap-2.5">
@@ -162,7 +166,7 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         onClick={() => setOpenForPath(null)}
-                        className="block rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2.5 font-mono-label text-xs uppercase tracking-wider text-[#F1F5F9]/90 hover:border-[#38BDF8]/60"
+                        className="block rounded-xl border border-white/15 bg-[#2B251F]/80 px-3 py-2.5 font-mono-label text-xs uppercase tracking-wider text-white/90 hover:border-[#DFC8A8]/60"
                       >
                         {item.label}
                       </Link>
@@ -172,13 +176,13 @@ export function Navbar() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-white/10">
+            <div className="pt-6 border-t border-white/12">
               <Link
                 href="/collaboration"
                 onClick={() => setOpenForPath(null)}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#4ADE80]/60 bg-[#071A0E]/85 px-6 py-3.5 font-mono-label text-xs font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-xl"
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#DFC8A8]/55 bg-[#2B251F] px-6 py-3.5 font-mono-label text-xs font-medium uppercase tracking-[0.16em] text-white"
               >
-                <span className="h-2 w-2 rounded-full bg-[#4ADE80]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#DFC8A8]" />
                 Let&apos;s Collaborate
               </Link>
             </div>

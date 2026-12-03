@@ -78,27 +78,27 @@ export default async function CaseStudyDetailPage({
         <div className="space-y-5">
           <Link
             href="/case-studies"
-            className="inline-flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#9C9CA8] hover:text-[#00D9FF]"
+            className="inline-flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#EAE7E1] hover:text-[#DFC8A8]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> All Case Studies
           </Link>
 
-          <p className="font-mono-label text-xs uppercase tracking-[0.22em] text-[#A88BFF]">
+          <p className="font-mono-label text-xs uppercase tracking-[0.22em] text-[#DFC8A8]">
             TACTICAL PRODUCT JOURNEY
           </p>
 
-          <h1 className="font-display text-3xl sm:text-5xl font-bold text-[#E8E8EB] leading-[1.1]">
+          <h1 className="font-display text-4xl sm:text-5xl font-medium text-white leading-[1.08]">
             {study.title}
           </h1>
 
-          <p className="text-lg text-[#9C9CA8] leading-relaxed">
+          <p className="text-lg text-[#EAE7E1] leading-relaxed">
             {study.overview}
           </p>
 
           {study.project_slug && (
             <Link
               href={`/projects/${study.project_slug}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[#00D9FF]/45 bg-[#00D9FF]/10 px-5 py-2.5 font-mono-label text-xs uppercase tracking-wider text-[#00D9FF]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#DFC8A8]/45 bg-[#2B251F] px-5 py-2.5 font-mono-label text-xs uppercase tracking-wider text-[#DFC8A8]"
             >
               View Linked Project Artifact <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -110,12 +110,12 @@ export default async function CaseStudyDetailPage({
           {stages.map((stage) => (
             <section
               key={stage.num}
-              className="rounded-2xl border border-white/10 bg-[#17171F]/80 p-6 space-y-2.5"
+              className="rounded-2xl border border-white/14 bg-[#2B251F]/85 p-6 space-y-2.5"
             >
-              <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#00D9FF]">
+              <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">
                 {stage.num} / {stage.label}
               </p>
-              <p className="text-sm sm:text-base text-[#E8E8EB]/90 leading-relaxed">
+              <p className="text-sm sm:text-base text-white/90 leading-relaxed">
                 {stage.text}
               </p>
             </section>
@@ -125,24 +125,24 @@ export default async function CaseStudyDetailPage({
         {/* Decisions & Tradeoffs */}
         {study.decisions.length > 0 && (
           <section className="space-y-5">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#E8E8EB]">
+            <h2 className="font-display text-3xl font-medium text-white">
               Key Decisions &amp; Tradeoffs
             </h2>
             <div className="grid gap-5 md:grid-cols-2">
               {study.decisions.map((decision) => (
                 <div
                   key={decision.title}
-                  className="rounded-2xl border border-[#754CFF]/35 bg-[#17171F]/80 p-6 space-y-3"
+                  className="rounded-2xl border border-[#DFC8A8]/30 bg-[#2B251F]/85 p-6 space-y-3"
                 >
-                  <h3 className="font-display text-lg font-bold text-[#E8E8EB]">
+                  <h3 className="font-display text-xl font-medium text-white">
                     {decision.title}
                   </h3>
-                  <p className="text-xs text-[#9C9CA8]">
-                    <strong className="text-[#00D9FF]">Tradeoff:</strong>{' '}
+                  <p className="text-xs text-[#EAE7E1]">
+                    <strong className="text-[#DFC8A8]">Tradeoff:</strong>{' '}
                     {decision.tradeoff}
                   </p>
-                  <p className="text-xs text-[#E8E8EB]/90">
-                    <strong className="text-[#D9FF57]">Result:</strong>{' '}
+                  <p className="text-xs text-white/90">
+                    <strong className="text-[#C9AD88]">Result:</strong>{' '}
                     {decision.outcome}
                   </p>
                 </div>

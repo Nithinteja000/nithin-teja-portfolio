@@ -1,12 +1,12 @@
-'use client';
+﻿'use client';
 
 import { LazyCanvas } from '@/components/3d/LazyCanvas';
 import { BiolumOrbScene } from '@/components/3d/BiolumOrbScene';
 
 export function ResearchVisualBanner() {
   return (
-    <div className="relative h-64 sm:h-72 w-full overflow-hidden rounded-2xl border border-black/15 bg-gradient-to-br from-[#E4E7EC] via-[#D9DCE1] to-[#BCC3CE]">
-      {/* Pin 2 NOOMO LABS Giant Display Typography Behind 3D Orb */}
+    <div className="relative h-64 sm:h-72 w-full overflow-hidden rounded-2xl border border-[#231E19]/15 bg-gradient-to-br from-[#F4EFE6] via-[#EAE1D3] to-[#DDD2C0]">
+      {/* Giant Editorial Typography Behind Warm Sculptural 3D Orb */}
       <svg
         aria-hidden="true"
         role="presentation"
@@ -17,11 +17,11 @@ export function ResearchVisualBanner() {
           x="450"
           y="150"
           textAnchor="middle"
-          fill="#0A0A0A"
-          fillOpacity="0.88"
+          fill="#231E19"
+          fillOpacity="0.14"
           fontSize="135"
-          fontWeight="800"
-          letterSpacing="-5"
+          fontWeight="600"
+          letterSpacing="-4"
         >
           CURIOSITY
         </text>
@@ -34,7 +34,7 @@ export function ResearchVisualBanner() {
           fallback={
             <div
               aria-hidden="true"
-              className="h-full w-full bg-[radial-gradient(circle_at_50%_50%,rgba(180,86,212,0.45),transparent_55%)]"
+              className="h-full w-full bg-[radial-gradient(circle_at_50%_50%,rgba(156,122,84,0.32),transparent_55%)]"
             />
           }
         >
@@ -42,11 +42,11 @@ export function ResearchVisualBanner() {
         </LazyCanvas>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-black/10 bg-[#0A0A0A]/80 px-4 py-2.5 text-white backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-[#231E19]/15 bg-[#231E19]/90 px-4 py-2.5 text-white">
         <span className="font-mono-label text-[10px] uppercase tracking-[0.22em]">
-          [PIN 02 STUDIO CONTRAST / 3D ORB]
+          WARM EDITORIAL 3D STUDY
         </span>
-        <span className="font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#E5B4F5]">
+        <span className="font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#DFC8A8]">
           INTERACTIVE
         </span>
       </div>

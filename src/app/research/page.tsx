@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { Rss } from 'lucide-react';
 import { getPublishedResearch } from '@/lib/data/portfolio';
 import { createPageMetadata } from '@/lib/seo/metadata';
@@ -26,22 +26,22 @@ export default async function ResearchPage() {
           { name: 'Research', path: '/research' },
         ])}
       />
-      {/* Pin 2 Clean Light Studio Contrast Theme */}
-      <div className="bg-gradient-to-b from-[#D9DCE1] via-[#E2E5EA] to-[#CBD2DC] text-[#0A0A0A]">
+      {/* Warm Cream Linen Light Editorial Theme */}
+      <div className="bg-gradient-to-b from-[#F4EFE6] via-[#EFE7DA] to-[#EAE1D3] text-[#231E19]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24 space-y-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeader
-              eyebrow="04 / RESEARCH — WHAT FASCINATES ME"
+              eyebrow="04 / RESEARCH â€” WHAT FASCINATES ME"
               title="Questions that lead to new possibilities."
-              description="I'm curious about artificial intelligence, quantum computing, human intelligence, consciousness, space, scientific discoveries, and emerging technologies—turning explorations into experiments and meaningful contributions."
+              description="I'm curious about artificial intelligence, quantum computing, human intelligence, consciousness, space, scientific discoveries, and emerging technologiesâ€”turning explorations into experiments and meaningful contributions."
               accent="orchid"
               tone="light"
             />
             <Link
               href="/feed.xml"
-              className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-[#0A0A0A]/85 px-4 py-2 font-mono-label text-xs uppercase tracking-wider text-white backdrop-blur-xl hover:bg-[#0A0A0A]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#231E19]/20 bg-[#231E19] px-4 py-2 font-mono-label text-xs uppercase tracking-wider text-white hover:bg-[#383028] transition-colors"
             >
-              <Rss className="h-3.5 w-3.5 text-[#E5B4F5]" /> Research RSS Feed
+              <Rss className="h-3.5 w-3.5 text-[#DFC8A8]" /> Research RSS Feed
             </Link>
           </div>
 

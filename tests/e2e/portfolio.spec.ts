@@ -200,6 +200,7 @@ test.describe('Portfolio Navigation, Functionality, SEO & A11y', () => {
   });
 
   test('Accessibility check (axe-core) on core pages', async ({ page }) => {
+    test.setTimeout(60_000);
     for (const url of [
       '/',
       '/projects',

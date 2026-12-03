@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
@@ -75,7 +75,7 @@ export function CollaborationForm() {
     <form
       onSubmit={handleSubmit}
       onFocus={handleStart}
-      className="space-y-5 rounded-2xl border border-[#754CFF]/35 bg-[#17171F]/90 p-6 sm:p-8"
+      className="space-y-5 rounded-2xl border border-[#DFC8A8]/25 bg-[#2B251F]/90 p-6 sm:p-8"
       noValidate
     >
       {/* Honeypot */}
@@ -96,9 +96,9 @@ export function CollaborationForm() {
         <div className="space-y-2">
           <label
             htmlFor="collab-name"
-            className="block font-mono-label text-xs uppercase tracking-[0.16em] text-[#E8E8EB]"
+            className="block font-mono-label text-xs uppercase tracking-[0.16em] text-white"
           >
-            Name <span className="text-[#D9FF57]">*</span>
+            Name <span className="text-[#DFC8A8]">*</span>
           </label>
           <input
             id="collab-name"
@@ -108,16 +108,16 @@ export function CollaborationForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full rounded-xl border border-white/15 bg-[#0A0A0D] px-4 py-3 text-sm text-[#E8E8EB] placeholder:text-[#9C9CA8]/60 focus:border-[#00D9FF] focus:outline-none"
+            className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
           />
         </div>
 
         <div className="space-y-2">
           <label
             htmlFor="collab-email"
-            className="block font-mono-label text-xs uppercase tracking-[0.16em] text-[#E8E8EB]"
+            className="block font-mono-label text-xs uppercase tracking-[0.16em] text-white"
           >
-            Email <span className="text-[#D9FF57]">*</span>
+            Email <span className="text-[#DFC8A8]">*</span>
           </label>
           <input
             id="collab-email"
@@ -127,7 +127,7 @@ export function CollaborationForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-white/15 bg-[#0A0A0D] px-4 py-3 text-sm text-[#E8E8EB] placeholder:text-[#9C9CA8]/60 focus:border-[#00D9FF] focus:outline-none"
+            className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
           />
         </div>
       </div>
@@ -135,9 +135,9 @@ export function CollaborationForm() {
       <div className="space-y-2">
         <label
           htmlFor="collab-profession"
-          className="block font-mono-label text-xs uppercase tracking-[0.16em] text-[#E8E8EB]"
+          className="block font-mono-label text-xs uppercase tracking-[0.16em] text-white"
         >
-          Profession / Background <span className="text-[#D9FF57]">*</span>
+          Profession / Background <span className="text-[#DFC8A8]">*</span>
         </label>
         <input
           id="collab-profession"
@@ -147,17 +147,17 @@ export function CollaborationForm() {
           value={profession}
           onChange={(e) => setProfession(e.target.value)}
           placeholder="e.g. Developer, Designer, Mechanical Engineer, Student, Founder, Researcher, Creative..."
-          className="w-full rounded-xl border border-white/15 bg-[#0A0A0D] px-4 py-3 text-sm text-[#E8E8EB] placeholder:text-[#9C9CA8]/60 focus:border-[#00D9FF] focus:outline-none"
+          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
         />
       </div>
 
       <div className="space-y-2">
         <label
           htmlFor="collab-interest"
-          className="block font-mono-label text-xs uppercase tracking-[0.16em] text-[#E8E8EB]"
+          className="block font-mono-label text-xs uppercase tracking-[0.16em] text-white"
         >
           What are you interested in building?{' '}
-          <span className="text-[#D9FF57]">*</span>
+          <span className="text-[#DFC8A8]">*</span>
         </label>
         <textarea
           id="collab-interest"
@@ -167,14 +167,14 @@ export function CollaborationForm() {
           value={buildingInterest}
           onChange={(e) => setBuildingInterest(e.target.value)}
           placeholder="Startup, AI experiment, hardware/robotics prototype, open-source tool, hackathon, or a problem worth solving..."
-          className="w-full rounded-xl border border-white/15 bg-[#0A0A0D] px-4 py-3 text-sm text-[#E8E8EB] placeholder:text-[#9C9CA8]/60 focus:border-[#00D9FF] focus:outline-none"
+          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
         />
       </div>
 
       <div className="space-y-2">
         <label
           htmlFor="collab-message"
-          className="block font-mono-label text-xs uppercase tracking-[0.16em] text-[#E8E8EB]"
+          className="block font-mono-label text-xs uppercase tracking-[0.16em] text-white"
         >
           Additional Notes (Optional)
         </label>
@@ -185,16 +185,16 @@ export function CollaborationForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Links, timeline, or anything else you'd like to share..."
-          className="w-full rounded-xl border border-white/15 bg-[#0A0A0D] px-4 py-3 text-sm text-[#E8E8EB] placeholder:text-[#9C9CA8]/60 focus:border-[#00D9FF] focus:outline-none"
+          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
         />
       </div>
 
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+          className="flex items-start gap-2.5 rounded-xl border border-[#C88476]/45 bg-[#3B2520]/80 px-4 py-3 text-sm text-white"
         >
-          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0 text-[#E6B8AE]" />
           <span>{error}</span>
         </div>
       )}
@@ -202,9 +202,9 @@ export function CollaborationForm() {
       {success && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-xl border border-[#D9FF57]/50 bg-[#D9FF57]/10 px-4 py-3 text-sm text-[#E8E8EB]"
+          className="flex items-start gap-2.5 rounded-xl border border-[#DFC8A8]/45 bg-[#3C362F]/80 px-4 py-3 text-sm text-white"
         >
-          <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#D9FF57]" />
+          <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-[#DFC8A8]" />
           <span>{success}</span>
         </div>
       )}
@@ -212,10 +212,10 @@ export function CollaborationForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="glass-pill inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border-[#4ADE80]/55 bg-[#071A0E]/85 px-7 py-3.5 font-mono-label text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all hover:border-[#4ADE80] hover:shadow-[0_0_26px_rgba(74,222,128,0.4)] disabled:opacity-50"
+        className="glass-pill inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border-[#DFC8A8]/45 bg-[#1E1A16]/90 px-7 py-3.5 font-mono-label text-xs font-medium uppercase tracking-[0.16em] text-white transition-[transform,border-color,background-color] duration-100 hover:border-[#DFC8A8] hover:bg-[#3C362F] active:scale-[0.97] disabled:opacity-50 cursor-pointer"
       >
-        <span className="h-2 w-2 rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80]" />
-        {submitting ? 'Connecting ideas...' : "Have an idea? Let's talk →"}
+        <span className="h-1.5 w-1.5 rounded-full bg-[#DFC8A8]" />
+        {submitting ? 'Connecting ideas...' : "Have an idea? Let's talk â†’"}
       </button>
     </form>
   );

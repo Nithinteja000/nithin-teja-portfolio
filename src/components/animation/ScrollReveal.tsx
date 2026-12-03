@@ -13,6 +13,7 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   className = '',
+  delay = 0,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -24,7 +25,7 @@ export function ScrollReveal({
     }
 
     const rect = ref.current.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.15) {
+    if (rect.top < window.innerHeight * 0.98) {
       return;
     }
 
@@ -37,7 +38,7 @@ export function ScrollReveal({
           observer.disconnect();
         }
       },
-      { rootMargin: '120px 0px' }
+      { rootMargin: '80px 0px', threshold: 0.05 }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -46,8 +47,11 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
-      className={`transition-opacity duration-200 ease-out ${
-        shown ? 'opacity-100' : 'opacity-0'
+      style={delay > 0 ? { transitionDelay: `${delay}s` } : undefined}
+      className={`transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        shown
+          ? 'opacity-100 translate-y-0 scale-100'
+          : 'opacity-0 translate-y-7 scale-[0.985]'
       } ${className}`}
     >
       {children}

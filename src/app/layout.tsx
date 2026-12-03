@@ -1,28 +1,37 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import {
+  Cormorant_Garamond,
+  DM_Mono,
+  Plus_Jakarta_Sans,
+} from 'next/font/google';
 import Script from 'next/script';
 import { SITE_CONFIG } from '@/config/site';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { Preloader } from '@/components/layout/Preloader';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { EditorialMotionBar } from '@/components/motion/EditorialMotionBar';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
+const cormorantGaramond = Cormorant_Garamond({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
   display: 'swap',
 });
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const dmMono = DM_Mono({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  weight: ['400', '500'],
+  variable: '--font-dm-mono',
   display: 'swap',
 });
 
@@ -52,7 +61,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A0D',
+  themeColor: '#1E1A16',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
@@ -69,17 +78,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${dmMono.variable} dark`}
     >
-      <body className="min-h-screen flex flex-col bg-[#0A0A0D] text-[#E8E8EB] antialiased selection:bg-[#754CFF]/35">
+      <body className="min-h-screen flex flex-col bg-[#1E1A16] text-white antialiased selection:bg-[#9C7A54]/35 selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-[#00D9FF] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#0A0A0D]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-[#DFC8A8] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#1E1A16]"
         >
           Skip to main content
         </a>
 
         <Preloader />
+        <EditorialMotionBar />
         <CustomCursor />
         <Navbar />
 

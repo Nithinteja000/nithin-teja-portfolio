@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
@@ -51,29 +51,29 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
 
   return (
     <div className="space-y-12">
-      {/* Pin 2 Light Studio Editorial Graph + Search */}
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-center rounded-2xl border border-black/15 bg-white/75 p-6 sm:p-8 shadow-sm backdrop-blur-md">
+      {/* Warm Editorial Knowledge Graph + Search */}
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-center rounded-2xl border border-[#231E19]/15 bg-[#FFFDF9] p-6 sm:p-8 shadow-sm">
         <div className="lg:col-span-6 space-y-4">
-          <p className="font-mono-label text-xs font-semibold uppercase tracking-[0.2em] text-[#7E22CE]">
+          <p className="font-mono-label text-xs font-medium uppercase tracking-[0.2em] text-[#6E5338]">
             CONNECTED TOPIC GRAPH
           </p>
-          <h2 className="font-display text-2xl font-bold text-[#0A0A0A]">
+          <h2 className="font-display text-3xl font-medium text-[#231E19]">
             Where Curiosity Connects Concepts
           </h2>
-          <p className="text-sm text-[#374151] leading-relaxed">
+          <p className="text-sm text-[#4D443B] leading-relaxed">
             Click any topic node to filter explorations across AI, Quantum
             Computing, Neuroscience, Product Research, and Engineering.
           </p>
 
           <div className="relative pt-2">
-            <Search className="pointer-events-none absolute left-3.5 top-5.5 h-4 w-4 text-[#374151]" />
+            <Search className="pointer-events-none absolute left-3.5 top-5.5 h-4 w-4 text-[#4D443B]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search research notes, questions, or topics..."
               aria-label="Search research notes"
-              className="w-full rounded-xl border border-black/20 bg-white px-4 py-3 pl-10 text-sm text-[#0A0A0A] placeholder:text-[#4B5563] focus:border-[#7E22CE] focus:outline-none"
+              className="w-full rounded-xl border border-[#231E19]/20 bg-[#F4EFE6]/60 px-4 py-3 pl-10 text-sm text-[#231E19] placeholder:text-[#6B5F52] focus:border-[#6E5338] focus:outline-none"
             />
           </div>
         </div>
@@ -81,7 +81,7 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
         <div className="lg:col-span-6">
             <svg
               viewBox="0 0 480 260"
-              className="w-full h-auto rounded-xl border border-black/15 bg-[#0A0A0A]"
+              className="w-full h-auto rounded-xl border border-[#231E19]/15 bg-[#2B251F]"
               role="group"
               aria-label="Interactive research topic connection graph"
             >
@@ -95,7 +95,7 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
                   y1={nA.y}
                   x2={nB.x}
                   y2={nB.y}
-                  stroke="rgba(229,180,245,0.28)"
+                  stroke="rgba(223,200,168,0.28)"
                   strokeWidth="1.5"
                 />
               );
@@ -123,15 +123,15 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
                     cx={node.x}
                     cy={node.y}
                     r={active ? 16 : 12}
-                    fill={active ? '#D96BFF' : '#17171F'}
-                    stroke={active ? '#FFFFFF' : '#E5B4F5'}
+                    fill={active ? '#DFC8A8' : '#1E1A16'}
+                    stroke={active ? '#F5EFE6' : '#C9AD88'}
                     strokeWidth="2"
                   />
                   <text
                     x={node.x}
                     y={node.y + 30}
                     textAnchor="middle"
-                    fill={active ? '#E5B4F5' : '#F1F5F9'}
+                    fill={active ? '#DFC8A8' : '#F5EFE6'}
                     fontSize="10"
                     fontWeight="600"
                   >
@@ -144,7 +144,7 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
         </div>
       </div>
 
-      {/* Frosted Dark-Glass Topic Pills on Light Studio */}
+      {/* Warm Frosted Dark-Espresso Topic Pills on Light Linen */}
       <div className="flex flex-wrap gap-2.5">
         {topics.map((topic) => {
           const active = selectedTopic === topic;
@@ -153,10 +153,10 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
               key={topic}
               type="button"
               onClick={() => setSelectedTopic(topic)}
-              className={`rounded-full px-4 py-2 font-mono-label text-xs font-semibold uppercase tracking-[0.16em] backdrop-blur-xl transition-all ${
+              className={`rounded-full px-4 py-2 font-mono-label text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                 active
-                  ? 'border border-[#7E22CE] bg-[#0A0A0A] text-white shadow-[0_8px_24px_rgba(126,34,206,0.28)]'
-                  : 'border border-black/15 bg-white/70 text-[#1F2937] hover:border-black/40 hover:bg-white'
+                  ? 'border border-[#231E19] bg-[#231E19] text-white'
+                  : 'border border-[#231E19]/16 bg-[#FFFDF9] text-[#4D443B] hover:border-[#6E5338] hover:text-[#231E19]'
               }`}
             >
               {topic}
@@ -167,8 +167,8 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
 
       {/* Articles List */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-black/15 bg-white/75 p-10 text-center space-y-3">
-          <p className="font-display text-xl font-bold text-[#0A0A0A]">
+        <div className="rounded-2xl border border-[#231E19]/15 bg-[#FFFDF9] p-10 text-center space-y-3">
+          <p className="font-display text-2xl font-medium text-[#231E19]">
             No published research notes matched your filter.
           </p>
           <button
@@ -177,7 +177,7 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
               setSelectedTopic('All');
               setQuery('');
             }}
-            className="font-mono-label text-xs font-semibold uppercase tracking-wider text-[#7E22CE] underline"
+            className="font-mono-label text-xs font-medium uppercase tracking-wider text-[#6E5338] underline cursor-pointer"
           >
             Show All Research Notes
           </button>
@@ -187,23 +187,23 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between rounded-2xl border border-black/15 bg-white/80 p-6 sm:p-8 shadow-sm backdrop-blur-md hover:border-[#7E22CE]/60 transition-colors"
+              className="group flex flex-col justify-between rounded-2xl border border-[#231E19]/14 bg-[#FFFDF9] p-6 sm:p-8 shadow-sm hover:border-[#6E5338] transition-colors"
             >
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Link
                     href={`/research/${item.topic_slug}`}
-                    className="rounded-full border border-[#7E22CE]/35 bg-[#7E22CE]/10 px-3 py-0.5 font-mono-label text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7E22CE] hover:bg-[#7E22CE]/20"
+                    className="rounded-full border border-[#6E5338]/30 bg-[#EAE1D3] px-3 py-0.5 font-mono-label text-[10px] font-medium uppercase tracking-[0.18em] text-[#63482E] hover:bg-[#DDD2C0]"
                   >
                     {item.topic}
                   </Link>
-                  <span className="inline-flex items-center gap-1 font-mono-label text-[11px] text-[#374151]">
-                    <Clock className="h-3 w-3 text-[#7E22CE]" />
+                  <span className="inline-flex items-center gap-1 font-mono-label text-[11px] text-[#4D443B]">
+                    <Clock className="h-3 w-3 text-[#6E5338]" />
                     {item.reading_time_minutes} min read
                   </span>
                 </div>
 
-                <h2 className="font-display text-2xl font-bold text-[#0A0A0A] group-hover:text-[#7E22CE] transition-colors">
+                <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#231E19] group-hover:text-[#6E5338] transition-colors">
                   <Link
                     href={`/research/${item.slug}`}
                     data-cursor={SITE_CONFIG.microcopy.researchHover}
@@ -215,22 +215,22 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
                   </Link>
                 </h2>
 
-                <p className="text-sm text-[#374151] leading-relaxed">
+                <p className="text-sm text-[#4D443B] leading-relaxed">
                   {item.summary}
                 </p>
 
-                <div className="rounded-xl border border-black/10 bg-[#D9DCE1]/60 p-3.5">
-                  <p className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7E22CE] mb-1">
+                <div className="rounded-xl border border-[#231E19]/10 bg-[#F4EFE6]/85 p-3.5">
+                  <p className="font-mono-label text-[10px] font-medium uppercase tracking-[0.18em] text-[#6E5338] mb-1">
                     CORE QUESTION
                   </p>
-                  <p className="text-xs text-[#0A0A0A] leading-relaxed">
+                  <p className="text-xs text-[#231E19] leading-relaxed">
                     {item.research_question}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-black/10 pt-4">
-                <span className="font-mono-label text-[11px] uppercase tracking-wider text-[#374151]">
+              <div className="mt-6 flex items-center justify-between border-t border-[#231E19]/10 pt-4">
+                <span className="font-mono-label text-[11px] uppercase tracking-wider text-[#4D443B]">
                   {item.research_status}
                 </span>
                 <Link
@@ -239,7 +239,7 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
                   onClick={() =>
                     trackEvent('research_opened', { slug: item.slug })
                   }
-                  className="inline-flex items-center gap-1.5 font-mono-label text-xs font-semibold uppercase tracking-[0.14em] text-[#7E22CE] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono-label text-xs font-medium uppercase tracking-[0.14em] text-[#6E5338] hover:underline"
                 >
                   Read Exploration <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>

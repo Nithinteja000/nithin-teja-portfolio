@@ -24,11 +24,11 @@ export default async function CaseStudiesPage() {
           { name: 'Case Studies', path: '/case-studies' },
         ])}
       />
-      {/* Pin 6 Editorial Light Studio Contrast + Crimson Accent */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#E5E7EB] via-[#D9DCE1] to-[#CBD2DC] text-[#0A0A0A]">
+      {/* Warm Oatmeal & Linen Editorial */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#EAE1D3] via-[#F4EFE6] to-[#EAE1D3] text-[#231E19]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-28 top-12 h-96 w-96 rounded-full border border-black/15"
+          className="pointer-events-none absolute -right-28 top-12 h-96 w-96 rounded-full border border-[#231E19]/12"
         />
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24 space-y-14">
           <SectionHeader
@@ -44,29 +44,29 @@ export default async function CaseStudiesPage() {
               <Link
                 key={cs.id}
                 href={`/case-studies/${cs.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-black/15 bg-white/85 p-7 shadow-sm backdrop-blur-md transition-colors hover:border-[#B91C1C]"
+                className="group flex flex-col justify-between rounded-2xl border border-[#231E19]/15 bg-[#FFFDF9] p-7 shadow-sm transition-colors hover:border-[#6E473B]"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-black/10 pb-3">
-                    <span className="font-mono-label text-xs font-semibold uppercase tracking-[0.2em] text-[#B91C1C]">
+                  <div className="flex items-center justify-between border-b border-[#231E19]/10 pb-3">
+                    <span className="font-mono-label text-xs font-medium uppercase tracking-[0.2em] text-[#6E473B]">
                       CASE STUDY 0{idx + 1}
                     </span>
                     {cs.project_slug && (
-                      <span className="rounded-full border border-[#B91C1C]/30 bg-[#B91C1C]/10 px-3 py-0.5 font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#B91C1C]">
+                      <span className="rounded-full border border-[#6E473B]/30 bg-[#EAE1D3] px-3 py-0.5 font-mono-label text-[10px] font-medium uppercase tracking-wider text-[#6E473B]">
                         Linked: {cs.project_slug}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A0A0A] group-hover:text-[#B91C1C] transition-colors">
+                  <h2 className="font-display text-3xl font-medium text-[#231E19] group-hover:text-[#6E473B] transition-colors">
                     {cs.title}
                   </h2>
-                  <p className="text-sm text-[#374151] leading-relaxed">
+                  <p className="text-sm text-[#4D443B] leading-relaxed">
                     {cs.overview}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-black/10 pt-4 font-mono-label text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+                <div className="mt-6 flex items-center justify-between border-t border-[#231E19]/10 pt-4 font-mono-label text-xs font-medium uppercase tracking-wider text-[#6E473B]">
                   <span>Inspect 12-Stage Breakdown</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </div>

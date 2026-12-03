@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useDeviceTier } from '@/hooks/useDeviceTier';
 import { LazyCanvas } from '@/components/3d/LazyCanvas';
@@ -7,8 +7,8 @@ import { DnaHelixScene } from '@/components/3d/DnaHelixScene';
 
 export function AboutOrbitalVisual({
   mode = 'dna',
-  accentColor = '#38BDF8',
-  secondaryColor = '#E0A84B',
+  accentColor = '#DFC8A8',
+  secondaryColor = '#9C7A54',
   label = '3D INTERSECTION HELIX',
 }: {
   mode?: 'dna' | 'orbital';
@@ -17,10 +17,10 @@ export function AboutOrbitalVisual({
   label?: string;
 }) {
   const { tier } = useDeviceTier();
-  const particleCount = tier === 'high' ? 130 : tier === 'mid' ? 75 : 35;
+  const particleCount = tier === 'high' ? 95 : tier === 'mid' ? 60 : 30;
 
   return (
-    <div className="relative h-72 sm:h-88 w-full overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#070D18] via-[#0B1628] to-[#1A2332]/80">
+    <div className="relative h-72 sm:h-88 w-full overflow-hidden rounded-2xl border border-white/16 bg-gradient-to-br from-[#3C362F] via-[#2B251F] to-[#1E1A16]">
       <LazyCanvas cameraPosition={[0, 0, 6.2]} fov={45}>
         {mode === 'dna' ? (
           <DnaHelixScene particleCount={particleCount} />
@@ -32,11 +32,11 @@ export function AboutOrbitalVisual({
           />
         )}
       </LazyCanvas>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/10 bg-[#04080F]/75 px-4 py-2.5 backdrop-blur-md">
-        <span className="font-mono-label text-[10px] uppercase tracking-[0.22em] text-[#38BDF8]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/12 bg-[#1E1A16]/85 px-4 py-2.5">
+        <span className="font-mono-label text-[10px] uppercase tracking-[0.22em] text-[#DFC8A8]">
           {label}
         </span>
-        <span className="font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#E0A84B]">
+        <span className="font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#EAE7E1]">
           INTERACTIVE 3D
         </span>
       </div>

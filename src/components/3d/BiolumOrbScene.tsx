@@ -28,29 +28,29 @@ export function BiolumOrbScene() {
 
   return (
     <>
-      <ambientLight intensity={0.85} />
-      <directionalLight position={[4, 5, 5]} intensity={1.8} color="#FFFFFF" />
-      <pointLight position={[-3, -2, 4]} intensity={14} color="#D96BFF" />
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[4, 5, 5]} intensity={1.8} color="#FFFDF9" />
+      <pointLight position={[-3, -2, 4]} intensity={12} color="#B5946B" />
 
-      <Float speed={1.8} rotationIntensity={0.4} floatIntensity={0.65}>
+      <Float speed={1.6} rotationIntensity={0.35} floatIntensity={0.55}>
         <group>
           <mesh ref={orbRef}>
             <icosahedronGeometry args={[1.45, 3]} />
             <MeshDistortMaterial
-              color="#B456D4"
-              emissive="#7E22CE"
-              emissiveIntensity={0.45}
-              distort={0.32}
-              speed={2.0}
-              roughness={0.2}
+              color="#9C7A54"
+              emissive="#5C4A38"
+              emissiveIntensity={0.35}
+              distort={0.28}
+              speed={1.8}
+              roughness={0.28}
               metalness={0.35}
               transparent
-              opacity={0.88}
+              opacity={0.9}
             />
           </mesh>
           <mesh ref={ringRef} rotation={[1.05, 0.3, 0]}>
             <torusGeometry args={[2.25, 0.025, 16, 72]} />
-            <meshBasicMaterial color="#0A0A0A" transparent opacity={0.45} />
+            <meshBasicMaterial color="#231E19" transparent opacity={0.4} />
           </mesh>
         </group>
       </Float>

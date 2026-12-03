@@ -89,30 +89,30 @@ export default async function ProjectDetailPage({
         <div className="space-y-6">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#9C9CA8] hover:text-[#00D9FF]"
+            className="inline-flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#EAE7E1] hover:text-[#DFC8A8]"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to All Projects
           </Link>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-[#00D9FF]/40 bg-[#00D9FF]/10 px-3 py-1 font-mono-label text-xs uppercase tracking-[0.16em] text-[#00D9FF]">
+            <span className="rounded-full border border-[#DFC8A8]/40 bg-[#2B251F] px-3 py-1 font-mono-label text-xs uppercase tracking-[0.16em] text-[#DFC8A8]">
               {project.project_state}
             </span>
-            <span className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#A88BFF]">
+            <span className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#F2F0EC]">
               {project.category}
             </span>
             {project.year && (
-              <span className="font-mono-label text-xs text-[#9C9CA8]">
+              <span className="font-mono-label text-xs text-[#EAE7E1]">
                 · {project.year}
               </span>
             )}
           </div>
 
-          <h1 className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-[#E8E8EB]">
+          <h1 className="font-display text-4xl sm:text-6xl font-medium tracking-tight text-white">
             {project.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-[#9C9CA8] leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#EAE7E1] leading-relaxed">
             {project.short_description}
           </p>
 
@@ -122,7 +122,7 @@ export default async function ProjectDetailPage({
                 href={project.live_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#D9FF57] px-6 py-3 font-mono-label text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0D]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#DFC8A8] px-6 py-3 font-mono-label text-xs font-semibold uppercase tracking-[0.16em] text-[#1E1A16]"
               >
                 Live Demo <ExternalLink className="h-3.5 w-3.5" />
               </a>
@@ -132,14 +132,14 @@ export default async function ProjectDetailPage({
                 href={project.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#17171F] px-6 py-3 font-mono-label text-xs uppercase tracking-[0.16em] text-[#E8E8EB] hover:border-[#00D9FF]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/16 bg-[#2B251F] px-6 py-3 font-mono-label text-xs uppercase tracking-[0.16em] text-white hover:border-[#DFC8A8]"
               >
                 <Code2 className="h-3.5 w-3.5" /> Source on GitHub
               </a>
             )}
             <Link
               href="/collaboration"
-              className="inline-flex items-center gap-2 rounded-full border border-[#754CFF]/60 bg-[#754CFF]/15 px-5 py-3 font-mono-label text-xs uppercase tracking-[0.16em] text-[#E8E8EB] hover:bg-[#754CFF]/30"
+              className="inline-flex items-center gap-2 rounded-full border border-[#DFC8A8]/45 bg-[#2B251F]/80 px-5 py-3 font-mono-label text-xs uppercase tracking-[0.16em] text-white hover:bg-[#3C362F]"
             >
               Discuss or Collaborate
             </Link>
@@ -147,16 +147,16 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Technologies & Key Features */}
-        <div className="grid gap-6 md:grid-cols-2 rounded-2xl border border-white/10 bg-[#17171F]/80 p-6 sm:p-8">
+        <div className="grid gap-6 md:grid-cols-2 rounded-2xl border border-white/14 bg-[#2B251F]/85 p-6 sm:p-8">
           <div className="space-y-3">
-            <h2 className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#00D9FF]">
+            <h2 className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">
               Technologies &amp; Stack
             </h2>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-white/10 bg-[#0A0A0D] px-3 py-1 font-mono-label text-xs text-[#E8E8EB]"
+                  className="rounded-md border border-white/14 bg-[#1E1A16] px-3 py-1 font-mono-label text-xs text-white"
                 >
                   {tech}
                 </span>
@@ -166,13 +166,13 @@ export default async function ProjectDetailPage({
 
           {project.features.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#A88BFF]">
+              <h2 className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#F2F0EC]">
                 Core Capabilities
               </h2>
-              <ul className="space-y-2 text-sm text-[#9C9CA8]">
+              <ul className="space-y-2 text-sm text-[#EAE7E1]">
                 {project.features.map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00D9FF]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DFC8A8]" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -186,23 +186,23 @@ export default async function ProjectDetailPage({
           {storyBlocks.map((block) => (
             <section
               key={block.label}
-              className="rounded-2xl border border-white/10 bg-[#17171F]/60 p-6 sm:p-8 space-y-2.5"
+              className="rounded-2xl border border-white/14 bg-[#2B251F]/70 p-6 sm:p-8 space-y-2.5"
             >
-              <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#00D9FF]">
+              <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#DFC8A8]">
                 {block.label}
               </p>
-              <h2 className="font-display text-2xl font-bold text-[#E8E8EB]">
+              <h2 className="font-display text-3xl font-medium text-white">
                 {block.title}
               </h2>
-              <p className="text-[#9C9CA8] leading-relaxed">{block.body}</p>
+              <p className="text-[#EAE7E1] leading-relaxed">{block.body}</p>
             </section>
           ))}
         </div>
 
         {/* Related Projects */}
         {related.length > 0 && (
-          <section className="space-y-6 border-t border-white/10 pt-10">
-            <h2 className="font-display text-2xl font-bold text-[#E8E8EB]">
+          <section className="space-y-6 border-t border-white/12 pt-10">
+            <h2 className="font-display text-3xl font-medium text-white">
               More Built Projects
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
@@ -210,18 +210,18 @@ export default async function ProjectDetailPage({
                 <Link
                   key={item.id}
                   href={`/projects/${item.slug}`}
-                  className="group rounded-2xl border border-white/10 bg-[#17171F]/70 p-6 transition-colors hover:border-[#00D9FF]/60"
+                  className="group rounded-2xl border border-white/14 bg-[#2B251F]/80 p-6 transition-colors hover:border-[#DFC8A8]/60"
                 >
-                  <p className="font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#00D9FF] mb-2">
+                  <p className="font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#DFC8A8] mb-2">
                     {item.category}
                   </p>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-xl font-bold text-[#E8E8EB] group-hover:text-[#00D9FF]">
+                    <h3 className="font-display text-2xl font-medium text-white group-hover:text-[#DFC8A8]">
                       {item.title}
                     </h3>
-                    <ArrowUpRight className="h-4 w-4 text-[#9C9CA8] group-hover:text-[#00D9FF]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#EAE7E1] group-hover:text-[#DFC8A8]" />
                   </div>
-                  <p className="mt-2 text-sm text-[#9C9CA8]">
+                  <p className="mt-2 text-sm text-[#EAE7E1]">
                     {item.short_description}
                   </p>
                 </Link>

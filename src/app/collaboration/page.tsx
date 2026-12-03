@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from '@/config/site';
+﻿import { SITE_CONFIG } from '@/config/site';
 import { createPageMetadata } from '@/lib/seo/metadata';
 import { buildBreadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { JsonLdScript } from '@/components/seo/JsonLdScript';
@@ -40,11 +40,7 @@ export default function CollaborationPage() {
           { name: 'Collaboration', path: '/collaboration' },
         ])}
       />
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#040D07] via-[#04080F] to-[#04080F]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-10 h-80 w-80 rounded-full bg-[#4ADE80]/10 blur-[140px]"
-        />
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#3C362F] via-[#2B251F] to-[#1E1A16]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24 space-y-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
@@ -54,7 +50,7 @@ export default function CollaborationPage() {
                 description="I'm always open to meeting people who are curious, ambitious, creative, and excited about building something meaningful. You don't need a perfect plan to start a conversation."
                 accent="emerald"
               />
-              <p className="text-sm font-medium text-[#F1F5F9]/90">
+              <p className="text-sm font-medium text-white/90">
                 Bring the idea. Let&apos;s explore what we can make together.
               </p>
             </div>
@@ -70,14 +66,14 @@ export default function CollaborationPage() {
 
             <aside className="lg:col-span-5 space-y-6">
               <div className="glass-surface rounded-2xl p-6 space-y-4">
-                <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#4ADE80]">
+                <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">
                   WHO I&apos;D LOVE TO CONNECT WITH
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {WHO_CAN_JOIN.map((role) => (
                     <span
                       key={role}
-                      className="rounded-md border border-white/10 bg-[#04080F]/75 px-2.5 py-1 text-xs text-[#F1F5F9]/90"
+                      className="rounded-md border border-white/14 bg-[#1E1A16]/85 px-2.5 py-1 text-xs text-white/90"
                     >
                       {role}
                     </span>
@@ -86,13 +82,13 @@ export default function CollaborationPage() {
               </div>
 
               <div className="glass-surface rounded-2xl p-6 space-y-4">
-                <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#38BDF8]">
+                <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#E6D5BE]">
                   OPEN TO EXPLORING
                 </p>
-                <ul className="grid gap-2.5 text-xs text-[#94A3B8]">
+                <ul className="grid gap-2.5 text-xs text-[#EAE7E1]">
                   {OPPORTUNITIES.map((item) => (
                     <li key={item} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#DFC8A8]" />
                       <span>{item}</span>
                     </li>
                   ))}

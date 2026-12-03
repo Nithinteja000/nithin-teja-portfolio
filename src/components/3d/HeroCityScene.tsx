@@ -45,8 +45,8 @@ export function HeroCityScene({
 
   const atmosphereUniforms = useMemo(
     () => ({
-      uColor: { value: new THREE.Color('#38BDF8') },
-      uGold: { value: new THREE.Color('#E0A84B') },
+      uColor: { value: new THREE.Color('#DFC8A8') },
+      uGold: { value: new THREE.Color('#9C7A54') },
     }),
     []
   );
@@ -119,11 +119,11 @@ export function HeroCityScene({
 
   return (
     <>
-      <fog attach="fog" args={['#04080F', 8, 26]} />
-      <ambientLight intensity={0.35} color="#94A3B8" />
-      <directionalLight position={[5, 5, 5]} intensity={2.2} color="#BAE6FD" />
-      <pointLight position={[-4, 1, 4]} intensity={16} color="#1D6FE8" distance={18} />
-      <pointLight position={[3, 2, -2]} intensity={14} color="#E0A84B" distance={16} />
+      <fog attach="fog" args={['#2B251F', 8, 26]} />
+      <ambientLight intensity={0.45} color="#D8CEC0" />
+      <directionalLight position={[5, 5, 5]} intensity={2.0} color="#F5EFE6" />
+      <pointLight position={[-4, 1, 4]} intensity={14} color="#C9AD88" distance={18} />
+      <pointLight position={[3, 2, -2]} intensity={12} color="#9C7A54" distance={16} />
 
       <group
         ref={worldRef}
@@ -136,31 +136,31 @@ export function HeroCityScene({
               <mesh>
                 <boxGeometry args={[tower.w, tower.h, tower.w]} />
                 <meshStandardMaterial
-                  color="#0A111F"
-                  roughness={0.6}
-                  metalness={0.4}
+                  color="#3A332C"
+                  roughness={0.7}
+                  metalness={0.25}
                 />
               </mesh>
               {tower.accent && (
                 <mesh position={[0, tower.h / 2 + 0.03, 0]}>
                   <boxGeometry args={[tower.w * 0.85, 0.04, tower.w * 0.85]} />
-                  <meshBasicMaterial color={idx % 8 === 0 ? '#38BDF8' : '#E0A84B'} />
+                  <meshBasicMaterial color={idx % 8 === 0 ? '#DFC8A8' : '#C9AD88'} />
                 </mesh>
               )}
             </group>
           ))}
         </group>
 
-        {/* Pin 7 Deep-Space Atmospheric Globe */}
+        {/* Warm Editorial Atmospheric Globe */}
         <Float speed={1.1} rotationIntensity={0.14} floatIntensity={0.28}>
           <mesh ref={planetRef} position={[0.4, 0.25, -1.2]}>
             <sphereGeometry args={[1.9, 44, 44]} />
             <meshStandardMaterial
-              color="#0B182E"
-              emissive="#092147"
-              emissiveIntensity={0.45}
-              roughness={0.55}
-              metalness={0.35}
+              color="#4E473F"
+              emissive="#2B251F"
+              emissiveIntensity={0.4}
+              roughness={0.62}
+              metalness={0.28}
             />
           </mesh>
           <mesh scale={1.08} position={[0.4, 0.25, -1.2]}>
@@ -185,23 +185,23 @@ export function HeroCityScene({
                 void main() {
                   float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
                   vec3 col = mix(uColor, uGold, clamp(vNormal.x * 0.5 + 0.25, 0.0, 0.4));
-                  gl_FragColor = vec4(col, 1.0) * intensity * 1.15;
+                  gl_FragColor = vec4(col, 1.0) * intensity * 0.95;
                 }
               `}
             />
           </mesh>
           <mesh ref={haloRingARef} position={[0.4, 0.25, -1.2]}>
             <torusGeometry args={[2.8, 0.016, 16, 88]} />
-            <meshBasicMaterial color="#38BDF8" transparent opacity={0.55} />
+            <meshBasicMaterial color="#DFC8A8" transparent opacity={0.48} />
           </mesh>
         </Float>
 
-        {/* Original Stylized Swinging Cyber-Acrobat Silhouette (Spider-Man Swing Inspired) */}
+        {/* Original Stylized Swinging Acrobat Silhouette */}
         <group ref={acrobatRef}>
           {variant === 'hero' && (
             <Line
               points={webLinePoints}
-              color="#BAE6FD"
+              color="#F0DEC2"
               lineWidth={1.5}
               transparent
               opacity={0.75}
@@ -211,54 +211,54 @@ export function HeroCityScene({
           <mesh position={[0, 0.62, 0]}>
             <icosahedronGeometry args={[0.17, 1]} />
             <meshStandardMaterial
-              color="#E11D48"
-              emissive="#E11D48"
-              emissiveIntensity={0.55}
-              metalness={0.5}
-              roughness={0.3}
+              color="#8C584C"
+              emissive="#6E4238"
+              emissiveIntensity={0.35}
+              metalness={0.45}
+              roughness={0.35}
             />
           </mesh>
-          {/* Glowing Eyes */}
+          {/* Eyes */}
           <mesh position={[-0.06, 0.64, 0.14]}>
             <boxGeometry args={[0.055, 0.024, 0.02]} />
-            <meshBasicMaterial color="#BAE6FD" />
+            <meshBasicMaterial color="#F5EFE6" />
           </mesh>
           <mesh position={[0.06, 0.64, 0.14]}>
             <boxGeometry args={[0.055, 0.024, 0.02]} />
-            <meshBasicMaterial color="#BAE6FD" />
+            <meshBasicMaterial color="#F5EFE6" />
           </mesh>
           {/* Torso */}
           <mesh position={[0, 0.22, 0]}>
             <capsuleGeometry args={[0.16, 0.34, 8, 12]} />
             <meshStandardMaterial
-              color="#1D6FE8"
-              emissive="#1D6FE8"
-              emissiveIntensity={0.45}
-              metalness={0.6}
-              roughness={0.25}
+              color="#5C544B"
+              emissive="#3C362F"
+              emissiveIntensity={0.35}
+              metalness={0.5}
+              roughness={0.3}
             />
           </mesh>
-          {/* Energy Core Emblem */}
+          {/* Chest Emblem */}
           <mesh position={[0, 0.28, 0.16]}>
             <octahedronGeometry args={[0.075, 0]} />
-            <meshBasicMaterial color="#38BDF8" />
+            <meshBasicMaterial color="#DFC8A8" />
           </mesh>
           {/* Dynamic Swing Arms & Legs */}
           <mesh position={[0.24, 0.44, 0.06]} rotation={[0.4, 0, -0.65]}>
             <capsuleGeometry args={[0.055, 0.38, 6, 8]} />
-            <meshStandardMaterial color="#E11D48" metalness={0.4} roughness={0.35} />
+            <meshStandardMaterial color="#8C584C" metalness={0.35} roughness={0.4} />
           </mesh>
           <mesh position={[-0.24, 0.14, -0.05]} rotation={[-0.35, 0, 0.7]}>
             <capsuleGeometry args={[0.055, 0.36, 6, 8]} />
-            <meshStandardMaterial color="#E11D48" metalness={0.4} roughness={0.35} />
+            <meshStandardMaterial color="#8C584C" metalness={0.35} roughness={0.4} />
           </mesh>
           <mesh position={[0.12, -0.18, 0.12]} rotation={[0.55, 0, -0.25]}>
             <capsuleGeometry args={[0.065, 0.4, 6, 8]} />
-            <meshStandardMaterial color="#0B182E" metalness={0.5} roughness={0.35} />
+            <meshStandardMaterial color="#2B251F" metalness={0.4} roughness={0.4} />
           </mesh>
           <mesh position={[-0.14, -0.24, -0.08]} rotation={[-0.3, 0, 0.32]}>
             <capsuleGeometry args={[0.065, 0.42, 6, 8]} />
-            <meshStandardMaterial color="#0B182E" metalness={0.5} roughness={0.35} />
+            <meshStandardMaterial color="#2B251F" metalness={0.4} roughness={0.4} />
           </mesh>
         </group>
       </group>
@@ -267,10 +267,10 @@ export function HeroCityScene({
         <Sparkles
           count={sparkleCount}
           scale={[18, 11, 14]}
-          size={1.9}
-          speed={0.24}
-          color="#BAE6FD"
-          opacity={0.75}
+          size={1.7}
+          speed={0.22}
+          color="#F0DEC2"
+          opacity={0.65}
         />
       )}
     </>

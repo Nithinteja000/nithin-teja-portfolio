@@ -24,10 +24,10 @@ export function ParticleFieldScene({
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color('#754CFF'),
-      new THREE.Color('#00D9FF'),
-      new THREE.Color('#D9FF57'),
-      new THREE.Color('#E8E8EB'),
+      new THREE.Color('#9C7A54'),
+      new THREE.Color('#DFC8A8'),
+      new THREE.Color('#A8957E'),
+      new THREE.Color('#F5EFE6'),
     ];
 
     for (let i = 0; i < count; i += 1) {

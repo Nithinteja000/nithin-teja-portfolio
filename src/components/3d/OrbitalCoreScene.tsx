@@ -12,9 +12,9 @@ interface OrbitalCoreSceneProps {
 }
 
 export function OrbitalCoreScene({
-  accentColor = '#38BDF8',
-  secondaryColor = '#E0A84B',
-  particleCount = 100,
+  accentColor = '#DFC8A8',
+  secondaryColor = '#9C7A54',
+  particleCount = 80,
 }: OrbitalCoreSceneProps) {
   const outerRef = useRef<THREE.Mesh>(null);
   const ringARef = useRef<THREE.Mesh>(null);
