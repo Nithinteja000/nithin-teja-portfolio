@@ -23,6 +23,17 @@ export default async function AdminResearchPage() {
         { key: 'slug', label: 'Slug', type: 'text', required: true },
         { key: 'topic', label: 'Topic', type: 'text', required: true },
         { key: 'topic_slug', label: 'Topic Slug', type: 'text', required: true },
+        { key: 'research_status', label: 'Exploration Status', type: 'text' },
+        {
+          key: 'cover_image_url',
+          label: 'Cover Image URL (paste from Media)',
+          type: 'text',
+        },
+        {
+          key: 'related_topics',
+          label: 'Related Topics (comma-separated)',
+          type: 'tags',
+        },
         { key: 'summary', label: 'Summary', type: 'textarea', required: true },
         {
           key: 'research_question',

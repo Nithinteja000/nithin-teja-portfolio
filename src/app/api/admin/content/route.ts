@@ -1,20 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedAdmin, recordAdminAuditLog } from '@/lib/supabase/auth';
 import { createSupabaseAdminClient } from '@/lib/supabase/server';
+import { revalidatePortfolioPaths } from '@/lib/cache/revalidate';
+import {
+  ADMIN_MANAGED_TABLES,
+  type AdminManagedTable,
+  validateAdminContentPayload,
+} from '@/lib/validation/admin';
 
-const ALLOWED_TABLES = new Set([
-  'profile',
-  'projects',
-  'research',
-  'case_studies',
-  'experience',
-  'education',
-  'skills',
-  'interests',
-  'services',
-  'contact_settings',
-  'site_settings',
-]);
+const ALLOWED_TABLES = new Set<string>(ADMIN_MANAGED_TABLES);
+const OWNER_ONLY_TABLES = new Set<string>(['site_settings', 'contact_settings']);
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function GET(req: NextRequest) {
   const admin = await getAuthenticatedAdmin();
@@ -70,15 +67,39 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
+  if (OWNER_ONLY_TABLES.has(body.table) && admin.role !== 'owner') {
+    return NextResponse.json(
+      { error: 'Owner role required for global settings.' },
+      { status: 403 }
+    );
+  }
+
+  const validation = validateAdminContentPayload(
+    body.table as AdminManagedTable,
+    body.payload,
+    'create'
+  );
+  if (!validation.success) {
+    return NextResponse.json({ error: validation.error }, { status: 400 });
+  }
+
   const { data, error } = await db
     .from(body.table)
-    .insert(body.payload)
+    .insert(validation.data)
     .select('*')
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    const status = error.code === '23505' ? 409 : 500;
+    const message =
+      error.code === '23505'
+        ? 'A record with this slug or unique identifier already exists.'
+        : error.message;
+    return NextResponse.json({ error: message }, { status });
   }
+
+  const recordSlug = (data as { slug?: string } | null)?.slug ?? null;
+  revalidatePortfolioPaths(body.table, recordSlug);
 
   await recordAdminAuditLog({
     actorId: admin.id,
@@ -112,20 +133,50 @@ export async function PATCH(req: NextRequest) {
     payload?: Record<string, unknown>;
   };
 
-  if (!body.table || !ALLOWED_TABLES.has(body.table) || !body.id || !body.payload) {
+  if (
+    !body.table ||
+    !ALLOWED_TABLES.has(body.table) ||
+    !body.id ||
+    !UUID_REGEX.test(body.id) ||
+    !body.payload
+  ) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
+
+  if (OWNER_ONLY_TABLES.has(body.table) && admin.role !== 'owner') {
+    return NextResponse.json(
+      { error: 'Owner role required for global settings.' },
+      { status: 403 }
+    );
+  }
+
+  const validation = validateAdminContentPayload(
+    body.table as AdminManagedTable,
+    body.payload,
+    'update'
+  );
+  if (!validation.success) {
+    return NextResponse.json({ error: validation.error }, { status: 400 });
   }
 
   const { data, error } = await db
     .from(body.table)
-    .update(body.payload)
+    .update(validation.data)
     .eq('id', body.id)
     .select('*')
     .single();
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    const status = error.code === '23505' ? 409 : 500;
+    const message =
+      error.code === '23505'
+        ? 'A record with this slug or unique identifier already exists.'
+        : error.message;
+    return NextResponse.json({ error: message }, { status });
   }
+
+  const recordSlug = (data as { slug?: string } | null)?.slug ?? null;
+  revalidatePortfolioPaths(body.table, recordSlug);
 
   await recordAdminAuditLog({
     actorId: admin.id,
@@ -145,6 +196,13 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
+  if (admin.role !== 'owner') {
+    return NextResponse.json(
+      { error: 'Only the site owner can delete records.' },
+      { status: 403 }
+    );
+  }
+
   const db = createSupabaseAdminClient();
   if (!db) {
     return NextResponse.json(
@@ -156,14 +214,22 @@ export async function DELETE(req: NextRequest) {
   const table = req.nextUrl.searchParams.get('table') || '';
   const id = req.nextUrl.searchParams.get('id') || '';
 
-  if (!ALLOWED_TABLES.has(table) || !id) {
+  if (!ALLOWED_TABLES.has(table) || !UUID_REGEX.test(id)) {
     return NextResponse.json({ error: 'Invalid delete target' }, { status: 400 });
   }
+
+  const { data: existing } = await db
+    .from(table)
+    .select('id, slug')
+    .eq('id', id)
+    .maybeSingle();
 
   const { error } = await db.from(table).delete().eq('id', id);
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+
+  revalidatePortfolioPaths(table, (existing as { slug?: string } | null)?.slug ?? null);
 
   await recordAdminAuditLog({
     actorId: admin.id,

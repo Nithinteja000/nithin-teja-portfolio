@@ -15,12 +15,12 @@ export default function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#0A0A0D',
+          backgroundColor: '#1E1A16',
           backgroundImage:
-            'radial-gradient(circle at 80% 25%, rgba(117, 76, 255, 0.35), transparent 50%), radial-gradient(circle at 18% 80%, rgba(0, 217, 255, 0.25), transparent 45%)',
+            'radial-gradient(circle at 80% 25%, rgba(223, 200, 168, 0.22), transparent 50%), radial-gradient(circle at 18% 80%, rgba(156, 122, 84, 0.22), transparent 45%)',
           padding: '72px',
-          color: '#E8E8EB',
-          fontFamily: 'sans-serif',
+          color: '#FFFFFF',
+          fontFamily: 'serif',
         }}
       >
         <div
@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
             alignItems: 'center',
             fontSize: 24,
             letterSpacing: '0.2em',
-            color: '#00D9FF',
+            color: '#DFC8A8',
           }}
         >
           <span>NITHIN TEJA®</span>
@@ -41,9 +41,10 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 74,
-              fontWeight: 700,
+              fontWeight: 600,
               lineHeight: 1.05,
               letterSpacing: '-0.02em',
+              color: '#FFFFFF',
             }}
           >
             I Turn Ideas Into Experiences.
@@ -51,8 +52,9 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 28,
-              color: '#9C9CA8',
+              color: '#EAE7E1',
               maxWidth: 920,
+              fontFamily: 'sans-serif',
             }}
           >
             Product Thinker · Builder · AI Explorer · Creative Technologist
@@ -64,8 +66,9 @@ export default function OpenGraphImage() {
             display: 'flex',
             gap: 18,
             fontSize: 20,
-            color: '#D9FF57',
+            color: '#DFC8A8',
             letterSpacing: '0.12em',
+            fontFamily: 'sans-serif',
           }}
         >
           <span>EXPLORING</span>

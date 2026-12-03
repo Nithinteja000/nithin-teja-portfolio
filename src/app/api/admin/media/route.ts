@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedAdmin, recordAdminAuditLog } from '@/lib/supabase/auth';
 import { createSupabaseAdminClient } from '@/lib/supabase/server';
+import { revalidatePortfolioPaths } from '@/lib/cache/revalidate';
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/webp',
@@ -97,7 +101,10 @@ export async function POST(req: NextRequest) {
       .from('contact_settings')
       .update({ resume_url: publicUrl })
       .neq('id', '00000000-0000-0000-0000-000000000000');
+    revalidatePortfolioPaths('profile');
   }
+
+  revalidatePortfolioPaths('media_assets');
 
   await recordAdminAuditLog({
     actorId: admin.id,
@@ -117,6 +124,13 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
+  if (admin.role !== 'owner') {
+    return NextResponse.json(
+      { error: 'Only the site owner can delete media assets.' },
+      { status: 403 }
+    );
+  }
+
   const db = createSupabaseAdminClient();
   if (!db) {
     return NextResponse.json(
@@ -126,6 +140,10 @@ export async function DELETE(req: NextRequest) {
   }
 
   const id = req.nextUrl.searchParams.get('id') || '';
+  if (!UUID_REGEX.test(id)) {
+    return NextResponse.json({ error: 'Invalid asset ID' }, { status: 400 });
+  }
+
   const { data: asset } = await db
     .from('media_assets')
     .select('*')
@@ -138,6 +156,8 @@ export async function DELETE(req: NextRequest) {
 
   await db.storage.from(asset.bucket).remove([asset.file_path]);
   await db.from('media_assets').delete().eq('id', id);
+
+  revalidatePortfolioPaths('media_assets');
 
   await recordAdminAuditLog({
     actorId: admin.id,
