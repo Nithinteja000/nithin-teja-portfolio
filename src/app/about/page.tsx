@@ -8,6 +8,8 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { AboutOrbitalVisual } from '@/components/sections/AboutOrbitalVisual';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: 'About Nithin Teja | Product Thinking, Technology & Building',
   description:
@@ -38,7 +40,7 @@ export default async function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
               <SectionHeader
-                eyebrow="02 / ABOUT â€” WHO I AM"
+                eyebrow="02 / ABOUT — WHO I AM"
                 title="Curious by nature. A builder by choice."
                 description="I enjoy understanding how things work, why they matter, and how they can be made better. From exploring AI and emerging technologies to building products and experimenting with new ideas, I believe the best way to learn is to get curious, get hands-on, and create something."
                 accent="amber"
@@ -46,7 +48,7 @@ export default async function AboutPage() {
               <p className="text-base text-[#EAE7E1] leading-relaxed max-w-2xl">
                 I&apos;m not limited to one domain. I&apos;m interested in
                 connecting ideas across technology, product, business, science,
-                and creativity â€” because some of the most interesting solutions
+                and creativity — because some of the most interesting solutions
                 happen where different worlds meet.
               </p>
               <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">

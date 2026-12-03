@@ -6,6 +6,8 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { ServicesTrack } from '@/components/sections/ServicesTrack';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: 'Website Development, Product Design & Engineering | Nithin Teja',
   description:
@@ -27,9 +29,9 @@ export default async function ServicesPage() {
       <div className="relative overflow-hidden bg-gradient-to-b from-[#2C2A24] via-[#26221D] to-[#1E1A16]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24 space-y-16">
           <SectionHeader
-            eyebrow="06 / SERVICES â€” HOW I CAN CONTRIBUTE"
+            eyebrow="06 / SERVICES — HOW I CAN CONTRIBUTE"
             title="Let's turn your next idea into something real."
-            description="I enjoy working across the journey â€” from an early idea and product direction to design, development, launch, and growth."
+            description="I enjoy working across the journey — from an early idea and product direction to design, development, launch, and growth."
             accent="emerald"
           />
 
@@ -50,7 +52,7 @@ export default async function ServicesPage() {
               cursorLabel="LET'S BUILD TOGETHER"
               showDot
             >
-              Have an idea? Let&apos;s talk â†’
+              Have an idea? Let&apos;s talk →
             </MagneticButton>
           </section>
         </div>

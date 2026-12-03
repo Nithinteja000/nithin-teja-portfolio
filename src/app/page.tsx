@@ -30,6 +30,8 @@ import { HeroVisualShell } from '@/components/sections/HeroVisualShell';
 import { EditorialMarquee } from '@/components/motion/EditorialMarquee';
 import { EditorialShowcaseSlider } from '@/components/motion/EditorialShowcaseSlider';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: SITE_CONFIG.seo.homeTitle,
   description: SITE_CONFIG.seo.homeDescription,
@@ -77,7 +79,7 @@ export default async function HomePage() {
       <JsonLdScript data={buildPersonJsonLd()} />
       <JsonLdScript data={buildWebsiteJsonLd()} />
 
-      {/* THEME A â€” WARM STONE TAUPE & ESPRESSO (Inspired by Uploaded Editorial Reference) */}
+      {/* THEME A — WARM STONE TAUPE & ESPRESSO (Inspired by Uploaded Editorial Reference) */}
       <section className="relative min-h-[90vh] flex items-center overflow-hidden border-b border-white/12 bg-gradient-to-br from-[#4E473F] via-[#38322B] to-[#1E1A16]">
         <div className="absolute inset-0 z-0">
           <HeroVisualShell variant="hero" />
@@ -159,13 +161,13 @@ export default async function HomePage() {
         ]}
       />
 
-      {/* THEME B â€” SMOKED ESPRESSO (ABOUT) */}
+      {/* THEME B — SMOKED ESPRESSO (ABOUT) */}
       <ScrollReveal>
         <section className="relative overflow-hidden border-b border-white/12 bg-gradient-to-b from-[#1E1A16] to-[#2B251F] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="font-mono-label text-xs uppercase tracking-[0.22em] text-[#DFC8A8]">
-                02 / ABOUT â€” WHO I AM
+                02 / ABOUT — WHO I AM
               </p>
               <h2 className="font-display text-4xl sm:text-5xl font-medium text-white leading-[1.04]">
                 Curious by nature.{' '}
@@ -214,7 +216,7 @@ export default async function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* THEME A â€” WARM STONE TAUPE (PROJECTS WITH MOVING SLIDE DECK) */}
+      {/* THEME A — WARM STONE TAUPE (PROJECTS WITH MOVING SLIDE DECK) */}
       <ScrollReveal delay={0.05}>
         <section className="relative overflow-hidden border-b border-white/12 bg-gradient-to-b from-[#4E473F] via-[#3F3831] to-[#2B251F] py-20 sm:py-28">
           <svg
@@ -240,7 +242,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-3 max-w-2xl">
                 <p className="font-mono-label text-xs uppercase tracking-[0.22em] text-[#DFC8A8]">
-                  03 / PROJECTS â€” THINGS I&apos;VE BUILT
+                  03 / PROJECTS — THINGS I&apos;VE BUILT
                 </p>
                 <h2 className="font-display text-4xl sm:text-5xl font-medium text-white">
                   Ideas deserve to{' '}
@@ -268,11 +270,11 @@ export default async function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* THEME C â€” WARM CREAM & OATMEAL LINEN (RESEARCH & CASE STUDIES) */}
+      {/* THEME C — WARM CREAM & OATMEAL LINEN (RESEARCH & CASE STUDIES) */}
       <ScrollReveal>
         <section className="border-b border-[#231E19]/12 bg-gradient-to-b from-[#F4EFE6] via-[#EFE7DA] to-[#EAE1D3] py-20 sm:py-28 text-[#231E19]">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 grid gap-8 lg:grid-cols-2">
-            {/* 04 Research â€” Warm Cream Editorial */}
+            {/* 04 Research — Warm Cream Editorial */}
             <div className="relative overflow-hidden rounded-2xl border border-[#231E19]/14 bg-[#FFFDF9] p-7 sm:p-9 shadow-sm space-y-6">
               <svg
                 aria-hidden="true"
@@ -293,7 +295,7 @@ export default async function HomePage() {
               </svg>
               <div className="flex items-center justify-between">
                 <p className="font-mono-label text-xs font-medium uppercase tracking-[0.22em] text-[#6E5338]">
-                  04 / RESEARCH â€” WHAT FASCINATES ME
+                  04 / RESEARCH — WHAT FASCINATES ME
                 </p>
                 <Sparkles className="h-5 w-5 text-[#6E5338]" />
               </div>
@@ -334,7 +336,7 @@ export default async function HomePage() {
               </MagneticButton>
             </div>
 
-            {/* 05 Case Studies â€” Warm Linen Editorial */}
+            {/* 05 Case Studies — Warm Linen Editorial */}
             <div className="relative overflow-hidden rounded-2xl border border-[#231E19]/14 bg-[#FFFDF9] p-7 sm:p-9 shadow-sm space-y-6">
               <div
                 aria-hidden="true"
@@ -342,7 +344,7 @@ export default async function HomePage() {
               />
               <div className="flex items-center justify-between">
                 <p className="font-mono-label text-xs font-medium uppercase tracking-[0.22em] text-[#6E473B]">
-                  05 / CASE STUDIES â€” HOW I THINK
+                  05 / CASE STUDIES — HOW I THINK
                 </p>
                 <Compass className="h-5 w-5 text-[#6E473B]" />
               </div>
@@ -354,7 +356,7 @@ export default async function HomePage() {
               </h2>
               <p className="text-sm sm:text-base text-[#4D443B] leading-relaxed">
                 A finished product tells you what was built. The process tells
-                you whyâ€”understanding people, trade-offs, testing assumptions,
+                you why—understanding people, trade-offs, testing assumptions,
                 and lessons learned.
               </p>
               <div className="space-y-3">
@@ -383,7 +385,7 @@ export default async function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* THEME D â€” WARM STONE OLIVE-DUSK (SERVICES & SKILLS) */}
+      {/* THEME D — WARM STONE OLIVE-DUSK (SERVICES & SKILLS) */}
       <ScrollReveal delay={0.05}>
         <section className="relative overflow-hidden border-b border-white/12 bg-gradient-to-b from-[#2C2A24] via-[#26221D] to-[#1E1A16] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 grid gap-6 lg:grid-cols-2">
@@ -402,7 +404,7 @@ export default async function HomePage() {
                 </span>
               </h2>
               <p className="text-sm text-[#EAE7E1] leading-relaxed">
-                {services.length} ways I contributeâ€”featuring an interactive 3D
+                {services.length} ways I contribute—featuring an interactive 3D
                 racing tunnel from product direction to launch.
               </p>
               <MagneticButton
@@ -418,7 +420,7 @@ export default async function HomePage() {
             <div className="glass-surface rounded-2xl border-white/18 p-6 sm:p-8 space-y-4 transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-white/40">
               <Layers className="h-6 w-6 text-white" />
               <p className="font-mono-label text-[11px] uppercase tracking-[0.2em] text-[#DFC8A8]">
-                07 / SKILLS â€” MY TOOLKIT
+                07 / SKILLS — MY TOOLKIT
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-medium text-white">
                 Always learning.{' '}
@@ -427,7 +429,7 @@ export default async function HomePage() {
                 </span>
               </h2>
               <p className="text-sm text-[#EAE7E1] leading-relaxed">
-                {skills.length} connected capabilitiesâ€”not just collecting tools,
+                {skills.length} connected capabilities—not just collecting tools,
                 but learning when, why, and how to use them.
               </p>
               <MagneticButton
@@ -443,14 +445,14 @@ export default async function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* 08 â€” INTERESTS | MY CURIOSITY UNIVERSE */}
+      {/* 08 — INTERESTS | MY CURIOSITY UNIVERSE */}
       <ScrollReveal delay={0.05}>
         <section className="relative overflow-hidden border-b border-white/12 bg-gradient-to-b from-[#463F37] via-[#342E27] to-[#1E1A16] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-3 max-w-2xl">
                 <p className="font-mono-label text-xs uppercase tracking-[0.22em] text-[#DFC8A8]">
-                  08 / INTERESTS â€” MY CURIOSITY UNIVERSE
+                  08 / INTERESTS — MY CURIOSITY UNIVERSE
                 </p>
                 <h2 className="font-display text-4xl sm:text-5xl font-medium text-white">
                   I have never been curious about{' '}
@@ -513,14 +515,14 @@ export default async function HomePage() {
               <div className="rounded-2xl border border-white/16 bg-gradient-to-br from-[#2B251F] to-[#1E1A16] p-7 space-y-5 flex flex-col justify-between transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-white/35">
                 <div className="space-y-4">
                   <p className="font-mono-label text-xs uppercase tracking-[0.22em] text-[#DFC8A8]">
-                    10 / EXPERIENCE â€” LEARNING BY DOING
+                    10 / EXPERIENCE — LEARNING BY DOING
                   </p>
                   <h2 className="font-display text-3xl font-medium text-white">
                     {primaryExperience.role}
                   </h2>
                   <p className="text-sm font-medium text-white/95">
-                    {primaryExperience.company} Â· {primaryExperience.location} (
-                    {primaryExperience.start_date} â€“ {primaryExperience.end_date})
+                    {primaryExperience.company} · {primaryExperience.location} (
+                    {primaryExperience.start_date} – {primaryExperience.end_date})
                   </p>
                   <p className="text-sm text-[#EAE7E1] leading-relaxed">
                     {primaryExperience.one_liner}
@@ -543,7 +545,7 @@ export default async function HomePage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <p className="font-mono-label text-xs font-medium uppercase tracking-[0.22em] text-[#6E5338]">
-                    11 / EDUCATION â€” MY FOUNDATION
+                    11 / EDUCATION — MY FOUNDATION
                   </p>
                   <GraduationCap className="h-5 w-5 text-[#6E5338]" />
                 </div>
@@ -570,7 +572,7 @@ export default async function HomePage() {
                         <p className="font-display text-base font-medium text-[#231E19] mt-0.5">
                           {[edu.institution, edu.university_or_board]
                             .filter(Boolean)
-                            .join(' Â· ')}
+                            .join(' · ')}
                         </p>
                       </div>
                       <span className="rounded-lg bg-[#6E5338]/12 px-2.5 py-1 font-mono-label text-xs font-semibold text-[#63482E]">
@@ -580,7 +582,7 @@ export default async function HomePage() {
                   ))}
                 </div>
                 <p className="text-xs text-[#4D443B]">
-                  My curiosity has always taken me beyond the classroom â€” plus
+                  My curiosity has always taken me beyond the classroom — plus
                   Intermediate &amp; SSC foundations.
                 </p>
               </div>
@@ -601,7 +603,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="font-mono-label text-xs uppercase tracking-[0.22em] text-[#DFC8A8]">
-                  12 / PROCESS â€” HOW I BUILD
+                  12 / PROCESS — HOW I BUILD
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-medium text-white mt-1">
                   From curiosity to{' '}
@@ -672,7 +674,7 @@ export default async function HomePage() {
                 cursorLabel={SITE_CONFIG.microcopy.collaboration}
                 showDot
               >
-                Have an idea? Let&apos;s talk â†’
+                Have an idea? Let&apos;s talk →
               </MagneticButton>
             </div>
 

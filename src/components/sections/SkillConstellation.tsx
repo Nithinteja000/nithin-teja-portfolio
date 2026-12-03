@@ -187,7 +187,7 @@ export function SkillConstellation({ skills }: { skills: SkillItem[] }) {
                       fontWeight={isSelected ? '700' : '500'}
                     >
                       {skill.name.length > 20
-                        ? `${skill.name.slice(0, 18)}â€¦`
+                        ? `${skill.name.slice(0, 18)}…`
                         : skill.name}
                     </text>
                   </g>

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         <SectionHeader
           eyebrow="LEGAL / PRIVACY"
           title="Privacy Policy"
-          description="Clear, minimal data collectionâ€”only what is needed to respond to your inquiries and keep the site reliable."
+          description="Clear, minimal data collection—only what is needed to respond to your inquiries and keep the site reliable."
         />
 
         <div className="space-y-8 rounded-2xl border border-white/15 bg-[#2B251F]/90 p-6 sm:p-10 text-[#EAE7E1] leading-relaxed">

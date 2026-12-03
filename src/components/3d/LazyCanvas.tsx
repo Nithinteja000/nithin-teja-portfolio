@@ -47,6 +47,7 @@ export function LazyCanvas({
   const { enable3D, tier } = useDeviceTier();
   const mounted = useIsClient();
   const [inView, setInView] = useState(true);
+  const [contextLost, setContextLost] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -66,7 +67,7 @@ export function LazyCanvas({
   const staticFallback = fallback ?? (
     <div
       aria-hidden="true"
-      className="h-full w-full bg-[radial-gradient(circle_at_70%_30%,rgba(117,76,255,0.28),transparent_50%),radial-gradient(circle_at_25%_75%,rgba(0,217,255,0.18),transparent_48%)]"
+      className="h-full w-full bg-[radial-gradient(circle_at_70%_30%,rgba(223,200,168,0.18),transparent_50%),radial-gradient(circle_at_25%_75%,rgba(156,122,84,0.16),transparent_48%)]"
     />
   );
 
@@ -76,7 +77,7 @@ export function LazyCanvas({
       aria-hidden="true"
       className={`relative h-full w-full overflow-hidden ${className}`}
     >
-      {!mounted || !enable3D ? (
+      {!mounted || !enable3D || contextLost ? (
         staticFallback
       ) : (
         <CanvasErrorBoundary fallback={staticFallback}>
@@ -84,7 +85,18 @@ export function LazyCanvas({
             <Canvas
               dpr={tier === 'high' ? [1, 1.25] : 1}
               camera={{ position: cameraPosition, fov }}
-              frameloop={inView ? 'always' : 'demand'}
+              frameloop={inView ? 'always' : 'never'}
+              onCreated={({ gl }) => {
+                const canvasEl = gl.domElement;
+                canvasEl.addEventListener(
+                  'webglcontextlost',
+                  (event) => {
+                    event.preventDefault();
+                    setContextLost(true);
+                  },
+                  { once: true }
+                );
+              }}
               gl={{
                 antialias: tier === 'high',
                 alpha: true,

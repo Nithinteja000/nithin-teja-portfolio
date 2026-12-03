@@ -7,11 +7,13 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { MultiversePortals } from '@/components/sections/MultiversePortals';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title:
-    'Interests & Multiverse | Nithin Teja â€” AI, Quantum, Space & Beyond',
+    'Interests & Multiverse | Nithin Teja — AI, Quantum, Space & Beyond',
   description:
-    'Explore the ideas and fields Nithin Teja is curious about â€” AI, quantum computing, space, entrepreneurship, human brain & consciousness, and emerging technologies.',
+    'Explore the ideas and fields Nithin Teja is curious about — AI, quantum computing, space, entrepreneurship, human brain & consciousness, and emerging technologies.',
   path: '/interests',
 });
 
@@ -29,9 +31,9 @@ export default async function InterestsPage() {
       <div className="min-h-screen bg-gradient-to-b from-[#463F37] via-[#2B251F] to-[#1E1A16]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24 space-y-14">
           <SectionHeader
-            eyebrow="08 / INTERESTS â€” MY CURIOSITY UNIVERSE"
+            eyebrow="08 / INTERESTS — MY CURIOSITY UNIVERSE"
             title="I have never been curious about just one thing."
-            description="My curiosity moves across different worlds â€” from Artificial Intelligence and Quantum Computing to Space, Human Consciousness, Entrepreneurship, and what comes next."
+            description="My curiosity moves across different worlds — from Artificial Intelligence and Quantum Computing to Space, Human Consciousness, Entrepreneurship, and what comes next."
             accent="orchid"
           />
 

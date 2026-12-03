@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { getPublishedResearch } from '@/lib/data/portfolio';
 import { SITE_CONFIG } from '@/config/site';
 
+export const revalidate = 300;
+
 function escapeXml(str: string): string {
   return str
     .replaceAll('&', '&amp;')

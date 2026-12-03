@@ -6,6 +6,8 @@ import { buildBreadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: 'Product Case Studies | Research, Design & Building – Nithin Teja',
   description:

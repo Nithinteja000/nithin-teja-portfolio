@@ -5,7 +5,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 export const metadata = createPageMetadata({
   title: 'Terms of Use | Nithin Teja',
   description:
-    'Terms of use and content licensing for Nithin Tejaâ€™s personal portfolio at nithinteja.in.',
+    'Terms of use and content licensing for Nithin Teja’s personal portfolio at nithinteja.in.',
   path: '/terms',
 });
 

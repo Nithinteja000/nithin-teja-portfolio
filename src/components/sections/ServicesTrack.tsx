@@ -27,7 +27,7 @@ export function ServicesTrack({ services }: { services: ServiceItem[] }) {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">
             <Gauge className="h-4 w-4" />
-            <span>3D SPEED TUNNEL â€” FROM EARLY IDEA TO LAUNCH</span>
+            <span>3D SPEED TUNNEL — FROM EARLY IDEA TO LAUNCH</span>
           </div>
           <span className="font-mono-label text-xs text-[#EAE7E1]">
             CLICK ANY CHECKPOINT TO ACCELERATE

@@ -8,6 +8,8 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ResearchVisualBanner } from '@/components/sections/ResearchVisualBanner';
 import { ResearchExplorer } from '@/components/research/ResearchExplorer';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: 'Technology, AI & Science Research | Nithin Teja',
   description:
@@ -31,9 +33,9 @@ export default async function ResearchPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24 space-y-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeader
-              eyebrow="04 / RESEARCH â€” WHAT FASCINATES ME"
+              eyebrow="04 / RESEARCH — WHAT FASCINATES ME"
               title="Questions that lead to new possibilities."
-              description="I'm curious about artificial intelligence, quantum computing, human intelligence, consciousness, space, scientific discoveries, and emerging technologiesâ€”turning explorations into experiments and meaningful contributions."
+              description="I'm curious about artificial intelligence, quantum computing, human intelligence, consciousness, space, scientific discoveries, and emerging technologies—turning explorations into experiments and meaningful contributions."
               accent="orchid"
               tone="light"
             />

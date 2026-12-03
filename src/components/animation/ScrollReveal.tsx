@@ -48,10 +48,10 @@ export function ScrollReveal({
     <div
       ref={ref}
       style={delay > 0 ? { transitionDelay: `${delay}s` } : undefined}
-      className={`transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+      className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
         shown
-          ? 'opacity-100 translate-y-0 scale-100'
-          : 'opacity-0 translate-y-7 scale-[0.985]'
+          ? 'translate-y-0 scale-100'
+          : 'translate-y-5 scale-[0.985]'
       } ${className}`}
     >
       {children}

@@ -18,6 +18,27 @@ export function isSupabaseAdminConfigured(): boolean {
   );
 }
 
+export function createSupabasePublicClient() {
+  if (!isSupabaseServerConfigured()) return null;
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      auth: {
+        autoRefreshToken: false,
+        persistSession: false,
+      },
+      global: {
+        fetch: (url, init) =>
+          fetch(url, {
+            ...init,
+            signal: init?.signal ?? AbortSignal.timeout(4000),
+          }),
+      },
+    }
+  );
+}
+
 export async function createSupabaseServerClient() {
   if (!isSupabaseServerConfigured()) return null;
 
@@ -53,6 +74,13 @@ export function createSupabaseAdminClient() {
       auth: {
         autoRefreshToken: false,
         persistSession: false,
+      },
+      global: {
+        fetch: (url, init) =>
+          fetch(url, {
+            ...init,
+            signal: init?.signal ?? AbortSignal.timeout(5000),
+          }),
       },
     }
   );

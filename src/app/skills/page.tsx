@@ -5,6 +5,8 @@ import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SkillConstellation } from '@/components/sections/SkillConstellation';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: 'Skills & Capabilities | Nithin Teja — Product, Design, Technology',
   description:

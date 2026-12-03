@@ -13,6 +13,8 @@ import {
 import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import type { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const projects = await getPublishedProjects();
   return projects.map((project) => ({ slug: project.slug }));

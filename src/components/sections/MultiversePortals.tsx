@@ -62,7 +62,7 @@ export function MultiversePortals({
               {interest.why_it_interests_me}
             </p>
             <p className="mt-4 font-mono-label text-[10px] uppercase tracking-[0.18em] text-white/75 group-hover:text-[#DFC8A8]">
-              OPEN PORTAL â†’
+              OPEN PORTAL →
             </p>
           </button>
         ))}
@@ -130,7 +130,7 @@ export function MultiversePortals({
                     </p>
                     <ul className="space-y-1.5">
                       {selected.open_questions.map((q) => (
-                        <li key={q}>â€¢ {q}</li>
+                        <li key={q}>• {q}</li>
                       ))}
                     </ul>
                   </div>

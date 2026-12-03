@@ -10,6 +10,8 @@ import { buildBreadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import type { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const list = await getPublishedCaseStudies();
   return list.map((cs) => ({ slug: cs.slug }));

@@ -6,6 +6,8 @@ import {
   getPublishedResearch,
 } from '@/lib/data/portfolio';
 
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.url.replace(/\/+$/, '');
   const [projects, research, caseStudies] = await Promise.all([

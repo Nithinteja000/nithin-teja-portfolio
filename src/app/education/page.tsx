@@ -8,6 +8,8 @@ import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { AboutOrbitalVisual } from '@/components/sections/AboutOrbitalVisual';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: 'Education | Nithin Teja – MCA & Computer Science Background',
   description:

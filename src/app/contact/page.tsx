@@ -10,6 +10,8 @@ import { MagneticButton } from '@/components/ui/MagneticButton';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { HeroVisualShell } from '@/components/sections/HeroVisualShell';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
   title: 'Contact Nithin Teja | Conversations, Opportunities & Resume',
   description:
@@ -40,7 +42,7 @@ export default async function ContactPage() {
               <SectionHeader
                 eyebrow={`13 / ${SITE_CONFIG.microcopy.contact}`}
                 title="Something interesting starts with a conversation."
-                description="I'm always excited to meet people who think differently, explore boldly, and believe in building things that matter. Whether it's an opportunity, a project, a startup idea, a research direction, or just an interesting conversation â€” my inbox is open."
+                description="I'm always excited to meet people who think differently, explore boldly, and believe in building things that matter. Whether it's an opportunity, a project, a startup idea, a research direction, or just an interesting conversation — my inbox is open."
                 accent="cyan"
               />
               <div className="flex flex-wrap gap-3">

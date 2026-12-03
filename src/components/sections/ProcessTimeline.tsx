@@ -15,7 +15,7 @@ export function ProcessTimeline() {
       <div className="glass-surface rounded-2xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">
-            STAGE {current.number} / 06 â€” {current.cue}
+            STAGE {current.number} / 06 — {current.cue}
           </span>
           <span className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#F2F0EC]">
             {current.visualState}
@@ -68,7 +68,7 @@ export function ProcessTimeline() {
             {current.number} / {current.title}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-medium text-white">
-            {current.title} â€” {current.cue}
+            {current.title} — {current.cue}
           </h2>
           <p className="text-base text-[#EAE7E1] leading-relaxed max-w-3xl">
             {current.summary}

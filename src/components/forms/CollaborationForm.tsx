@@ -215,7 +215,7 @@ export function CollaborationForm() {
         className="glass-pill inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border-[#DFC8A8]/45 bg-[#1E1A16]/90 px-7 py-3.5 font-mono-label text-xs font-medium uppercase tracking-[0.16em] text-white transition-[transform,border-color,background-color] duration-100 hover:border-[#DFC8A8] hover:bg-[#3C362F] active:scale-[0.97] disabled:opacity-50 cursor-pointer"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-[#DFC8A8]" />
-        {submitting ? 'Connecting ideas...' : "Have an idea? Let's talk â†’"}
+        {submitting ? 'Connecting ideas...' : "Have an idea? Let's talk →"}
       </button>
     </form>
   );

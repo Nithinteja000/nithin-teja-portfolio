@@ -10,8 +10,23 @@ interface MemoryBucket {
 
 const memoryStore = new Map<string, MemoryBucket>();
 
+const MAX_MEMORY_ENTRIES = 5000;
+
 export function hashIp(ip: string): string {
   return crypto.createHash('sha256').update(ip || 'unknown').digest('hex').slice(0, 16);
+}
+
+function pruneMemoryStore(now: number) {
+  if (memoryStore.size < MAX_MEMORY_ENTRIES) return;
+  for (const [k, bucket] of memoryStore.entries()) {
+    if (bucket.resetAt <= now) {
+      memoryStore.delete(k);
+    }
+  }
+  if (memoryStore.size >= MAX_MEMORY_ENTRIES) {
+    const oldestKey = memoryStore.keys().next().value;
+    if (oldestKey) memoryStore.delete(oldestKey);
+  }
 }
 
 export async function checkSubmissionRateLimit(
@@ -33,6 +48,7 @@ export async function checkSubmissionRateLimit(
         method: 'POST',
         headers: { Authorization: `Bearer ${kvToken}` },
         cache: 'no-store',
+        signal: AbortSignal.timeout(1500),
       });
       if (incrRes.ok) {
         const data = (await incrRes.json()) as { result: number };
@@ -44,6 +60,7 @@ export async function checkSubmissionRateLimit(
               method: 'POST',
               headers: { Authorization: `Bearer ${kvToken}` },
               cache: 'no-store',
+              signal: AbortSignal.timeout(1500),
             }
           );
         }
@@ -60,6 +77,7 @@ export async function checkSubmissionRateLimit(
   }
 
   const now = Date.now();
+  pruneMemoryStore(now);
   const existing = memoryStore.get(key);
   if (!existing || existing.resetAt <= now) {
     memoryStore.set(key, { count: 1, resetAt: now + WINDOW_SECONDS * 1000 });

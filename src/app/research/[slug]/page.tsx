@@ -14,6 +14,8 @@ import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import type { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const items = await getPublishedResearch();
   const slugs = new Set<string>();

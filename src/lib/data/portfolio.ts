@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import {
   SEED_CASE_STUDIES,
   SEED_CONTACT_SETTINGS,
@@ -12,7 +13,7 @@ import {
   SEED_SKILLS,
 } from '@/data/seed';
 import {
-  createSupabaseServerClient,
+  createSupabasePublicClient,
   isSupabaseServerConfigured,
 } from '@/lib/supabase/server';
 import type {
@@ -38,10 +39,10 @@ function inferFilterGroup(category: string): ProjectItem['filter_group'] {
   return 'Development';
 }
 
-export async function getPublishedProfile(): Promise<ProfileData> {
+export const getPublishedProfile = cache(async (): Promise<ProfileData> => {
   if (!isSupabaseServerConfigured()) return SEED_PROFILE;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_PROFILE;
     const { data, error } = await supabase
       .from('profile')
@@ -60,12 +61,12 @@ export async function getPublishedProfile(): Promise<ProfileData> {
   } catch {
     return SEED_PROFILE;
   }
-}
+});
 
-export async function getPublishedProjects(): Promise<ProjectItem[]> {
+export const getPublishedProjects = cache(async (): Promise<ProjectItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_PROJECTS;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_PROJECTS;
     const { data, error } = await supabase
       .from('projects')
@@ -90,19 +91,19 @@ export async function getPublishedProjects(): Promise<ProjectItem[]> {
   } catch {
     return SEED_PROJECTS;
   }
-}
+});
 
-export async function getPublishedProjectBySlug(
-  slug: string
-): Promise<ProjectItem | null> {
-  const projects = await getPublishedProjects();
-  return projects.find((p) => p.slug === slug) ?? null;
-}
+export const getPublishedProjectBySlug = cache(
+  async (slug: string): Promise<ProjectItem | null> => {
+    const projects = await getPublishedProjects();
+    return projects.find((p) => p.slug === slug) ?? null;
+  }
+);
 
-export async function getPublishedResearch(): Promise<ResearchItem[]> {
+export const getPublishedResearch = cache(async (): Promise<ResearchItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_RESEARCH;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_RESEARCH;
     const { data, error } = await supabase
       .from('research')
@@ -121,19 +122,19 @@ export async function getPublishedResearch(): Promise<ResearchItem[]> {
   } catch {
     return SEED_RESEARCH;
   }
-}
+});
 
-export async function getPublishedResearchBySlug(
-  slug: string
-): Promise<ResearchItem | null> {
-  const items = await getPublishedResearch();
-  return items.find((r) => r.slug === slug) ?? null;
-}
+export const getPublishedResearchBySlug = cache(
+  async (slug: string): Promise<ResearchItem | null> => {
+    const items = await getPublishedResearch();
+    return items.find((r) => r.slug === slug) ?? null;
+  }
+);
 
-export async function getPublishedCaseStudies(): Promise<CaseStudyItem[]> {
+export const getPublishedCaseStudies = cache(async (): Promise<CaseStudyItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_CASE_STUDIES;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_CASE_STUDIES;
     const { data, error } = await supabase
       .from('case_studies')
@@ -153,19 +154,19 @@ export async function getPublishedCaseStudies(): Promise<CaseStudyItem[]> {
   } catch {
     return SEED_CASE_STUDIES;
   }
-}
+});
 
-export async function getPublishedCaseStudyBySlug(
-  slug: string
-): Promise<CaseStudyItem | null> {
-  const list = await getPublishedCaseStudies();
-  return list.find((c) => c.slug === slug) ?? null;
-}
+export const getPublishedCaseStudyBySlug = cache(
+  async (slug: string): Promise<CaseStudyItem | null> => {
+    const list = await getPublishedCaseStudies();
+    return list.find((c) => c.slug === slug) ?? null;
+  }
+);
 
-export async function getPublishedExperience(): Promise<ExperienceItem[]> {
+export const getPublishedExperience = cache(async (): Promise<ExperienceItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_EXPERIENCE;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_EXPERIENCE;
     const { data, error } = await supabase
       .from('experience')
@@ -177,12 +178,12 @@ export async function getPublishedExperience(): Promise<ExperienceItem[]> {
   } catch {
     return SEED_EXPERIENCE;
   }
-}
+});
 
-export async function getPublishedEducation(): Promise<EducationItem[]> {
+export const getPublishedEducation = cache(async (): Promise<EducationItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_EDUCATION;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_EDUCATION;
     const { data, error } = await supabase
       .from('education')
@@ -194,12 +195,12 @@ export async function getPublishedEducation(): Promise<EducationItem[]> {
   } catch {
     return SEED_EDUCATION;
   }
-}
+});
 
-export async function getPublishedSkills(): Promise<SkillItem[]> {
+export const getPublishedSkills = cache(async (): Promise<SkillItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_SKILLS;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_SKILLS;
     const { data, error } = await supabase
       .from('skills')
@@ -211,12 +212,12 @@ export async function getPublishedSkills(): Promise<SkillItem[]> {
   } catch {
     return SEED_SKILLS;
   }
-}
+});
 
-export async function getPublishedInterests(): Promise<InterestItem[]> {
+export const getPublishedInterests = cache(async (): Promise<InterestItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_INTERESTS;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_INTERESTS;
     const { data, error } = await supabase
       .from('interests')
@@ -228,12 +229,12 @@ export async function getPublishedInterests(): Promise<InterestItem[]> {
   } catch {
     return SEED_INTERESTS;
   }
-}
+});
 
-export async function getPublishedServices(): Promise<ServiceItem[]> {
+export const getPublishedServices = cache(async (): Promise<ServiceItem[]> => {
   if (!isSupabaseServerConfigured()) return SEED_SERVICES;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_SERVICES;
     const { data, error } = await supabase
       .from('services')
@@ -245,12 +246,12 @@ export async function getPublishedServices(): Promise<ServiceItem[]> {
   } catch {
     return SEED_SERVICES;
   }
-}
+});
 
-export async function getContactSettings(): Promise<ContactSettings> {
+export const getContactSettings = cache(async (): Promise<ContactSettings> => {
   if (!isSupabaseServerConfigured()) return SEED_CONTACT_SETTINGS;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_CONTACT_SETTINGS;
     const { data, error } = await supabase
       .from('contact_settings')
@@ -263,12 +264,12 @@ export async function getContactSettings(): Promise<ContactSettings> {
   } catch {
     return SEED_CONTACT_SETTINGS;
   }
-}
+});
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
   if (!isSupabaseServerConfigured()) return SEED_SITE_SETTINGS;
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createSupabasePublicClient();
     if (!supabase) return SEED_SITE_SETTINGS;
     const { data, error } = await supabase
       .from('site_settings')
@@ -281,4 +282,4 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   } catch {
     return SEED_SITE_SETTINGS;
   }
-}
+});

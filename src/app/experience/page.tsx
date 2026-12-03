@@ -7,8 +7,10 @@ import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 
+export const revalidate = 300;
+
 export const metadata = createPageMetadata({
-  title: 'Professional Experience | Nithin Teja â€“ Product Management & Technology',
+  title: 'Professional Experience | Nithin Teja – Product Management & Technology',
   description:
     "Explore Nithin Teja's professional experience as an Associate Product Manager intern, including product testing, app workflows, service operations and product execution.",
   path: '/experience',
@@ -27,7 +29,7 @@ export default async function ExperiencePage() {
       />
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24 space-y-16">
         <SectionHeader
-          eyebrow="10 / EXPERIENCE â€” MY JOURNEY"
+          eyebrow="10 / EXPERIENCE — MY JOURNEY"
           title="Learning by doing."
           description="My journey is driven by curiosity, experimentation, and a desire to understand how technology and products come together in the real world."
           accent="amber"
@@ -65,7 +67,7 @@ export default async function ExperiencePage() {
                       <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DFC8A8]/35 bg-[#2B251F] px-3 py-1 text-[#DFC8A8]">
                         <Calendar className="h-3.5 w-3.5" />
                         <span>
-                          {exp.start_date} â€“ {exp.end_date}
+                          {exp.start_date} – {exp.end_date}
                         </span>
                       </div>
                       <p className="text-[11px] uppercase tracking-wider">
