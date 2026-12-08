@@ -32,6 +32,7 @@ export function createSupabasePublicClient() {
         fetch: (url, init) =>
           fetch(url, {
             ...init,
+            cache: 'no-store',
             signal: init?.signal ?? AbortSignal.timeout(4000),
           }),
       },

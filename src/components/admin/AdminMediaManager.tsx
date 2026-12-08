@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, Copy, Trash2, Upload } from 'lucide-react';
+import { notifyCmsContentUpdated } from '@/lib/realtime/cms-sync';
 
 interface MediaAssetRow {
   id: string;
@@ -63,6 +64,7 @@ export function AdminMediaManager({
           ? 'Resume PDF uploaded, linked to Contact & Profile, and cache refreshed!'
           : 'Media uploaded cleanly. Copy its URL below to embed in any project or research page.'
       );
+      notifyCmsContentUpdated('media_assets');
       router.refresh();
     } finally {
       setUploading(false);
@@ -88,6 +90,7 @@ export function AdminMediaManager({
       setAssets(assets.filter((a) => a.id !== id));
       setConfirmDeleteId(null);
       setFeedback('Asset deleted from storage and database.');
+      notifyCmsContentUpdated('media_assets');
       router.refresh();
     } else {
       setIsError(true);

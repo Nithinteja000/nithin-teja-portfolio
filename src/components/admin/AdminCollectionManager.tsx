@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Save, Trash2 } from 'lucide-react';
 import { SeoSnippetPreview } from '@/components/admin/SeoSnippetPreview';
+import { notifyCmsContentUpdated } from '@/lib/realtime/cms-sync';
 
 export interface FieldSpec {
   key: string;
@@ -142,6 +143,7 @@ export function AdminCollectionManager({
       }
       setEditingId(null);
       setFeedback('Saved, cache refreshed cleanly, and recorded in audit log.');
+      notifyCmsContentUpdated(table);
       router.refresh();
     } finally {
       setSaving(false);
@@ -159,6 +161,7 @@ export function AdminCollectionManager({
       setRecords(records.filter((r) => r.id !== id));
       setConfirmDeleteId(null);
       setFeedback('Record deleted and live site cache refreshed.');
+      notifyCmsContentUpdated(table);
       router.refresh();
     } else {
       setIsError(true);

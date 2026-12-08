@@ -30,12 +30,10 @@ export function revalidatePortfolioPaths(table: string, slug?: string | null) {
     if (table === 'case_studies') revalidatePath(`/case-studies/${slug}`);
   }
 
-  // Revalidate shared layout chrome (Footer contact settings, global metadata) when global settings update
-  if (
-    table === 'profile' ||
-    table === 'contact_settings' ||
-    table === 'site_settings'
-  ) {
-    revalidatePath('/', 'layout');
-  }
+  // Purge dynamic detail templates & shared root layout immediately on any CMS mutation
+  if (table === 'projects') revalidatePath('/projects/[slug]', 'page');
+  if (table === 'research') revalidatePath('/research/[slug]', 'page');
+  if (table === 'case_studies') revalidatePath('/case-studies/[slug]', 'page');
+
+  revalidatePath('/', 'layout');
 }

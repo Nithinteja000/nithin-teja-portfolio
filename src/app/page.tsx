@@ -27,10 +27,11 @@ import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { ScrollReveal } from '@/components/animation/ScrollReveal';
 import { HeroVisualShell } from '@/components/sections/HeroVisualShell';
+import { ResearchMotionBackdrop } from '@/components/sections/ResearchMotionBackdrop';
 import { EditorialMarquee } from '@/components/motion/EditorialMarquee';
 import { EditorialShowcaseSlider } from '@/components/motion/EditorialShowcaseSlider';
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export const metadata = createPageMetadata({
   title: SITE_CONFIG.seo.homeTitle,
@@ -274,66 +275,52 @@ export default async function HomePage() {
       <ScrollReveal>
         <section className="border-b border-[#231E19]/12 bg-gradient-to-b from-[#F4EFE6] via-[#EFE7DA] to-[#EAE1D3] py-20 sm:py-28 text-[#231E19]">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 grid gap-8 lg:grid-cols-2">
-            {/* 04 Research — Warm Cream Editorial */}
-            <div className="relative overflow-hidden rounded-2xl border border-[#231E19]/14 bg-[#FFFDF9] p-7 sm:p-9 shadow-sm space-y-6">
-              <svg
-                aria-hidden="true"
-                role="presentation"
-                viewBox="0 0 420 100"
-                className="pointer-events-none absolute -right-4 -top-2 w-72 select-none"
-              >
-                <text
-                  x="210"
-                  y="75"
-                  textAnchor="middle"
-                  fill="rgba(110, 83, 56, 0.07)"
-                  fontSize="68"
-                  fontWeight="700"
-                >
-                  UNKNOWN
-                </text>
-              </svg>
-              <div className="flex items-center justify-between">
-                <p className="font-mono-label text-xs font-medium uppercase tracking-[0.22em] text-[#6E5338]">
-                  04 / RESEARCH — WHAT FASCINATES ME
+            {/* 04 Research — Warm Cream Editorial with Background 3D Motion */}
+            <div className="relative overflow-hidden rounded-2xl border border-[#231E19]/14 bg-[#FFFDF9] p-7 sm:p-9 shadow-sm">
+              <ResearchMotionBackdrop variant="card" />
+              <div className="relative z-10 space-y-6">
+                <div className="flex items-center justify-between">
+                  <p className="font-mono-label text-xs font-medium uppercase tracking-[0.22em] text-[#6E5338]">
+                    04 / RESEARCH — WHAT FASCINATES ME
+                  </p>
+                  <Sparkles className="h-5 w-5 text-[#6E5338]" />
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#231E19]">
+                  Questions that lead to{' '}
+                  <span className="italic font-normal text-[#6E5338]">
+                    new possibilities.
+                  </span>
+                </h2>
+                <p className="text-sm sm:text-base text-[#4D443B] leading-relaxed">
+                  Artificial intelligence, quantum computing, human intelligence,
+                  consciousness, space, scientific discoveries, and emerging
+                  technologies.
                 </p>
-                <Sparkles className="h-5 w-5 text-[#6E5338]" />
+                <ul className="space-y-3">
+                  {research.slice(0, 3).map((note) => (
+                    <li key={note.id}>
+                      <Link
+                        href={`/research/${note.slug}`}
+                        data-cursor={SITE_CONFIG.microcopy.researchHover}
+                        className="flex items-center justify-between rounded-xl border border-[#231E19]/12 bg-[#F4EFE6]/88 px-4 py-3 text-sm font-medium text-[#231E19] backdrop-blur-sm hover:border-[#6E5338] hover:bg-[#EAE1D3]/90 transition-colors"
+                      >
+                        <span className="truncate pr-3">{note.title}</span>
+                        <span className="shrink-0 font-mono-label text-[10px] font-medium uppercase tracking-wider text-[#6E5338]">
+                          {note.topic}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <MagneticButton
+                  href="/research"
+                  variant="glass-dark"
+                  cursorLabel={SITE_CONFIG.microcopy.researchHover}
+                  showDot
+                >
+                  Explore Research <ArrowRight className="h-3.5 w-3.5" />
+                </MagneticButton>
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#231E19]">
-                Questions that lead to{' '}
-                <span className="italic font-normal text-[#6E5338]">
-                  new possibilities.
-                </span>
-              </h2>
-              <p className="text-sm sm:text-base text-[#4D443B] leading-relaxed">
-                Artificial intelligence, quantum computing, human intelligence,
-                consciousness, space, scientific discoveries, and emerging
-                technologies.
-              </p>
-              <ul className="space-y-3">
-                {research.slice(0, 3).map((note) => (
-                  <li key={note.id}>
-                    <Link
-                      href={`/research/${note.slug}`}
-                      data-cursor={SITE_CONFIG.microcopy.researchHover}
-                      className="flex items-center justify-between rounded-xl border border-[#231E19]/12 bg-[#F4EFE6]/75 px-4 py-3 text-sm font-medium text-[#231E19] hover:border-[#6E5338] hover:bg-[#EAE1D3]/75 transition-colors"
-                    >
-                      <span className="truncate pr-3">{note.title}</span>
-                      <span className="shrink-0 font-mono-label text-[10px] font-medium uppercase tracking-wider text-[#6E5338]">
-                        {note.topic}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <MagneticButton
-                href="/research"
-                variant="glass-dark"
-                cursorLabel={SITE_CONFIG.microcopy.researchHover}
-                showDot
-              >
-                Explore Research <ArrowRight className="h-3.5 w-3.5" />
-              </MagneticButton>
             </div>
 
             {/* 05 Case Studies — Warm Linen Editorial */}

@@ -8,7 +8,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader';
 import { ResearchVisualBanner } from '@/components/sections/ResearchVisualBanner';
 import { ResearchExplorer } from '@/components/research/ResearchExplorer';
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export const metadata = createPageMetadata({
   title: 'Technology, AI & Science Research | Nithin Teja',

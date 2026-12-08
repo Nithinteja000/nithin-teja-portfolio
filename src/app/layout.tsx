@@ -11,6 +11,7 @@ import { Preloader } from '@/components/layout/Preloader';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { EditorialMotionBar } from '@/components/motion/EditorialMotionBar';
+import { CmsLiveSync } from '@/components/realtime/CmsLiveSync';
 import './globals.css';
 
 const cormorantGaramond = Cormorant_Garamond({
@@ -90,6 +91,7 @@ export default function RootLayout({
 
         <Preloader />
         <EditorialMotionBar />
+        <CmsLiveSync />
         <CustomCursor />
         <Navbar />
 

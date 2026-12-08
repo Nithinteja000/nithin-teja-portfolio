@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { DatabaseZap } from 'lucide-react';
+import { notifyCmsContentUpdated } from '@/lib/realtime/cms-sync';
 
 export function AdminSeedSyncButton() {
   const router = useRouter();
@@ -31,6 +32,7 @@ export function AdminSeedSyncButton() {
           ? `Synced starter data (${summary}) and refreshed site cache.`
           : 'All CMS collections are already populated.'
       );
+      notifyCmsContentUpdated('all');
       router.refresh();
     } finally {
       setSyncing(false);
