@@ -86,13 +86,13 @@ export function MultiversePortals({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-xl w-full rounded-2xl border border-[#DFC8A8]/45 bg-[#2B251F] p-6 sm:p-8 space-y-5 shadow-2xl"
+              className="relative max-w-xl w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-[#DFC8A8]/45 bg-[#2B251F] p-6 sm:p-8 space-y-5 shadow-2xl"
             >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close portal details"
-                className="absolute right-5 top-5 rounded-full border border-white/16 p-2 text-[#EAE7E1] hover:text-white cursor-pointer"
+                className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/16 text-[#EAE7E1] hover:text-white cursor-pointer touch-manipulation"
               >
                 <X className="h-4 w-4" />
               </button>

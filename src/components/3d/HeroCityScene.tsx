@@ -43,12 +43,14 @@ export function HeroCityScene({
     });
   }, []);
 
+  const isContact = variant === 'contact';
+
   const atmosphereUniforms = useMemo(
     () => ({
-      uColor: { value: new THREE.Color('#DFC8A8') },
-      uGold: { value: new THREE.Color('#9C7A54') },
+      uColor: { value: new THREE.Color(isContact ? '#DC2626' : '#DFC8A8') },
+      uGold: { value: new THREE.Color(isContact ? '#7F1D1D' : '#9C7A54') },
     }),
-    []
+    [isContact]
   );
 
   const webLinePoints = useMemo<[number, number, number][]>(
@@ -119,15 +121,15 @@ export function HeroCityScene({
 
   return (
     <>
-      <fog attach="fog" args={['#2B251F', 8, 26]} />
-      <ambientLight intensity={0.45} color="#D8CEC0" />
-      <directionalLight position={[5, 5, 5]} intensity={2.0} color="#F5EFE6" />
-      <pointLight position={[-4, 1, 4]} intensity={14} color="#C9AD88" distance={18} />
-      <pointLight position={[3, 2, -2]} intensity={12} color="#9C7A54" distance={16} />
+      <fog attach="fog" args={[isContact ? '#080506' : '#2B251F', 8, 26]} />
+      <ambientLight intensity={isContact ? 0.38 : 0.45} color={isContact ? '#FCA5A5' : '#D8CEC0'} />
+      <directionalLight position={[5, 5, 5]} intensity={isContact ? 1.8 : 2.0} color={isContact ? '#FFE4E6' : '#F5EFE6'} />
+      <pointLight position={[-4, 1, 4]} intensity={isContact ? 18 : 14} color={isContact ? '#DC2626' : '#C9AD88'} distance={18} />
+      <pointLight position={[3, 2, -2]} intensity={isContact ? 14 : 12} color={isContact ? '#991B1B' : '#9C7A54'} distance={16} />
 
       <group
         ref={worldRef}
-        position={variant === 'contact' ? [0.2, -0.2, 0] : [1.8, -0.3, 0]}
+        position={isContact ? [0.2, -0.2, 0] : [1.8, -0.3, 0]}
       >
         {/* Skyline Backdrop Towers */}
         <group position={[0, -2.1, -1.2]}>
@@ -136,7 +138,7 @@ export function HeroCityScene({
               <mesh>
                 <boxGeometry args={[tower.w, tower.h, tower.w]} />
                 <meshStandardMaterial
-                  color="#3A332C"
+                  color={isContact ? '#160B0D' : '#3A332C'}
                   roughness={0.7}
                   metalness={0.25}
                 />
@@ -144,21 +146,31 @@ export function HeroCityScene({
               {tower.accent && (
                 <mesh position={[0, tower.h / 2 + 0.03, 0]}>
                   <boxGeometry args={[tower.w * 0.85, 0.04, tower.w * 0.85]} />
-                  <meshBasicMaterial color={idx % 8 === 0 ? '#DFC8A8' : '#C9AD88'} />
+                  <meshBasicMaterial
+                    color={
+                      isContact
+                        ? idx % 8 === 0
+                          ? '#EF4444'
+                          : '#991B1B'
+                        : idx % 8 === 0
+                          ? '#DFC8A8'
+                          : '#C9AD88'
+                    }
+                  />
                 </mesh>
               )}
             </group>
           ))}
         </group>
 
-        {/* Warm Editorial Atmospheric Globe */}
+        {/* Atmospheric Globe */}
         <Float speed={1.1} rotationIntensity={0.14} floatIntensity={0.28}>
           <mesh ref={planetRef} position={[0.4, 0.25, -1.2]}>
             <sphereGeometry args={[1.9, 44, 44]} />
             <meshStandardMaterial
-              color="#4E473F"
-              emissive="#2B251F"
-              emissiveIntensity={0.4}
+              color={isContact ? '#1E0D10' : '#4E473F'}
+              emissive={isContact ? '#450A0A' : '#2B251F'}
+              emissiveIntensity={isContact ? 0.55 : 0.4}
               roughness={0.62}
               metalness={0.28}
             />
@@ -191,8 +203,12 @@ export function HeroCityScene({
             />
           </mesh>
           <mesh ref={haloRingARef} position={[0.4, 0.25, -1.2]}>
-            <torusGeometry args={[2.8, 0.016, 16, 88]} />
-            <meshBasicMaterial color="#DFC8A8" transparent opacity={0.48} />
+            <torusGeometry args={[2.8, 0.018, 16, 88]} />
+            <meshBasicMaterial
+              color={isContact ? '#EF4444' : '#DFC8A8'}
+              transparent
+              opacity={isContact ? 0.62 : 0.48}
+            />
           </mesh>
         </Float>
 
@@ -211,9 +227,9 @@ export function HeroCityScene({
           <mesh position={[0, 0.62, 0]}>
             <icosahedronGeometry args={[0.17, 1]} />
             <meshStandardMaterial
-              color="#8C584C"
-              emissive="#6E4238"
-              emissiveIntensity={0.35}
+              color={isContact ? '#DC2626' : '#8C584C'}
+              emissive={isContact ? '#991B1B' : '#6E4238'}
+              emissiveIntensity={0.4}
               metalness={0.45}
               roughness={0.35}
             />
@@ -221,19 +237,19 @@ export function HeroCityScene({
           {/* Eyes */}
           <mesh position={[-0.06, 0.64, 0.14]}>
             <boxGeometry args={[0.055, 0.024, 0.02]} />
-            <meshBasicMaterial color="#F5EFE6" />
+            <meshBasicMaterial color={isContact ? '#FFFFFF' : '#F5EFE6'} />
           </mesh>
           <mesh position={[0.06, 0.64, 0.14]}>
             <boxGeometry args={[0.055, 0.024, 0.02]} />
-            <meshBasicMaterial color="#F5EFE6" />
+            <meshBasicMaterial color={isContact ? '#FFFFFF' : '#F5EFE6'} />
           </mesh>
           {/* Torso */}
           <mesh position={[0, 0.22, 0]}>
             <capsuleGeometry args={[0.16, 0.34, 8, 12]} />
             <meshStandardMaterial
-              color="#5C544B"
-              emissive="#3C362F"
-              emissiveIntensity={0.35}
+              color={isContact ? '#1A0B0D' : '#5C544B'}
+              emissive={isContact ? '#450A0A' : '#3C362F'}
+              emissiveIntensity={0.4}
               metalness={0.5}
               roughness={0.3}
             />
@@ -241,24 +257,24 @@ export function HeroCityScene({
           {/* Chest Emblem */}
           <mesh position={[0, 0.28, 0.16]}>
             <octahedronGeometry args={[0.075, 0]} />
-            <meshBasicMaterial color="#DFC8A8" />
+            <meshBasicMaterial color={isContact ? '#EF4444' : '#DFC8A8'} />
           </mesh>
           {/* Dynamic Swing Arms & Legs */}
           <mesh position={[0.24, 0.44, 0.06]} rotation={[0.4, 0, -0.65]}>
             <capsuleGeometry args={[0.055, 0.38, 6, 8]} />
-            <meshStandardMaterial color="#8C584C" metalness={0.35} roughness={0.4} />
+            <meshStandardMaterial color={isContact ? '#B91C1C' : '#8C584C'} metalness={0.35} roughness={0.4} />
           </mesh>
           <mesh position={[-0.24, 0.14, -0.05]} rotation={[-0.35, 0, 0.7]}>
             <capsuleGeometry args={[0.055, 0.36, 6, 8]} />
-            <meshStandardMaterial color="#8C584C" metalness={0.35} roughness={0.4} />
+            <meshStandardMaterial color={isContact ? '#B91C1C' : '#8C584C'} metalness={0.35} roughness={0.4} />
           </mesh>
           <mesh position={[0.12, -0.18, 0.12]} rotation={[0.55, 0, -0.25]}>
             <capsuleGeometry args={[0.065, 0.4, 6, 8]} />
-            <meshStandardMaterial color="#2B251F" metalness={0.4} roughness={0.4} />
+            <meshStandardMaterial color={isContact ? '#12080A' : '#2B251F'} metalness={0.4} roughness={0.4} />
           </mesh>
           <mesh position={[-0.14, -0.24, -0.08]} rotation={[-0.3, 0, 0.32]}>
             <capsuleGeometry args={[0.065, 0.42, 6, 8]} />
-            <meshStandardMaterial color="#2B251F" metalness={0.4} roughness={0.4} />
+            <meshStandardMaterial color={isContact ? '#12080A' : '#2B251F'} metalness={0.4} roughness={0.4} />
           </mesh>
         </group>
       </group>
@@ -269,7 +285,7 @@ export function HeroCityScene({
           scale={[18, 11, 14]}
           size={1.7}
           speed={0.22}
-          color="#F0DEC2"
+          color={isContact ? '#FCA5A5' : '#F0DEC2'}
           opacity={0.65}
         />
       )}

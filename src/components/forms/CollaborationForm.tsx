@@ -108,7 +108,7 @@ export function CollaborationForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
+            className="w-full min-h-[44px] rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
           />
         </div>
 
@@ -127,7 +127,7 @@ export function CollaborationForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
+            className="w-full min-h-[44px] rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
           />
         </div>
       </div>
@@ -147,7 +147,7 @@ export function CollaborationForm() {
           value={profession}
           onChange={(e) => setProfession(e.target.value)}
           placeholder="e.g. Developer, Designer, Mechanical Engineer, Student, Founder, Researcher, Creative..."
-          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
+          className="w-full min-h-[44px] rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
         />
       </div>
 
@@ -167,7 +167,7 @@ export function CollaborationForm() {
           value={buildingInterest}
           onChange={(e) => setBuildingInterest(e.target.value)}
           placeholder="Startup, AI experiment, hardware/robotics prototype, open-source tool, hackathon, or a problem worth solving..."
-          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
+          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
         />
       </div>
 
@@ -185,7 +185,7 @@ export function CollaborationForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Links, timeline, or anything else you'd like to share..."
-          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
+          className="w-full rounded-xl border border-white/16 bg-[#1E1A16] px-4 py-3 text-base sm:text-sm text-white placeholder:text-[#EAE7E1]/60 focus:border-[#DFC8A8] focus:outline-none"
         />
       </div>
 

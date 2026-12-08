@@ -51,7 +51,7 @@ export function ProjectsGallery({ projects }: { projects: ProjectItem[] }) {
               role="tab"
               aria-selected={active}
               onClick={() => handleFilterChange(filter)}
-              className={`rounded-full px-4 py-2 font-mono-label text-xs uppercase tracking-[0.16em] transition-[background-color,border-color,color,transform] duration-100 active:scale-[0.97] cursor-pointer ${
+              className={`min-h-[44px] rounded-full px-4 py-2 font-mono-label text-xs uppercase tracking-[0.16em] transition-[background-color,border-color,color,transform] duration-100 active:scale-[0.97] cursor-pointer touch-manipulation ${
                 active
                   ? 'border border-[#DFC8A8] bg-[#2B251F] text-white'
                   : 'border border-white/16 bg-[#2B251F]/40 text-[#EAE7E1] hover:border-[#DFC8A8]/55 hover:text-white'

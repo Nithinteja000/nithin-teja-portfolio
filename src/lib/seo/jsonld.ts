@@ -7,12 +7,19 @@ export function buildPersonJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${BASE_URL}/#person`,
     name: SITE_CONFIG.fullName,
-    alternateName: SITE_CONFIG.legalName,
+    alternateName: [SITE_CONFIG.legalName, SITE_CONFIG.brandName, SITE_CONFIG.domain],
     url: `${BASE_URL}/`,
+    mainEntityOfPage: `${BASE_URL}/`,
     jobTitle: 'Product Builder and Technology Explorer',
     description: SITE_CONFIG.seo.homeDescription,
     email: `mailto:${SITE_CONFIG.contact.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Hyderabad',
+      addressCountry: 'IN',
+    },
     sameAs: [
       SITE_CONFIG.contact.linkedinUrl,
       SITE_CONFIG.contact.githubUrl,
@@ -25,9 +32,14 @@ export function buildWebsiteJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: SITE_CONFIG.brandName,
+    '@id': `${BASE_URL}/#website`,
+    name: SITE_CONFIG.fullName,
+    alternateName: [SITE_CONFIG.brandName, SITE_CONFIG.domain],
     url: `${BASE_URL}/`,
     description: SITE_CONFIG.seo.homeDescription,
+    publisher: {
+      '@id': `${BASE_URL}/#person`,
+    },
   };
 }
 

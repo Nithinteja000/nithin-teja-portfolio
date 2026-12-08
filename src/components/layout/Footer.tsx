@@ -28,12 +28,12 @@ export function Footer() {
             <h2 className="font-mono-label text-xs uppercase tracking-[0.18em] text-white mb-4">
               Explore
             </h2>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1.5 sm:space-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-white transition-colors"
+                    className="inline-block py-1 sm:py-0 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -46,12 +46,12 @@ export function Footer() {
             <h2 className="font-mono-label text-xs uppercase tracking-[0.18em] text-white mb-4">
               Depth &amp; Legal
             </h2>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1.5 sm:space-y-2.5">
               {SECONDARY_NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-white transition-colors"
+                    className="inline-block py-1 sm:py-0 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -60,7 +60,7 @@ export function Footer() {
               <li className="pt-2 border-t border-white/12">
                 <Link
                   href="/privacy"
-                  className="hover:text-white transition-colors"
+                  className="inline-block py-1 sm:py-0 hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -68,7 +68,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="hover:text-white transition-colors"
+                  className="inline-block py-1 sm:py-0 hover:text-white transition-colors"
                 >
                   Terms of Use
                 </Link>

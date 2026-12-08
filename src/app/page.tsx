@@ -80,7 +80,7 @@ export default async function HomePage() {
       <JsonLdScript data={buildWebsiteJsonLd()} />
 
       {/* THEME A — WARM STONE TAUPE & ESPRESSO (Inspired by Uploaded Editorial Reference) */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden border-b border-white/12 bg-gradient-to-br from-[#4E473F] via-[#38322B] to-[#1E1A16]">
+      <section className="relative min-h-[82svh] sm:min-h-[90vh] flex items-center overflow-hidden border-b border-white/12 bg-gradient-to-br from-[#4E473F] via-[#38322B] to-[#1E1A16]">
         <div className="absolute inset-0 z-0">
           <HeroVisualShell variant="hero" />
           <div
@@ -93,8 +93,8 @@ export default async function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 py-20 sm:py-28">
-          <div className="max-w-3xl space-y-6">
+        <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 py-14 sm:py-28">
+          <div className="max-w-3xl space-y-5 sm:space-y-6">
             <div className="hero-stagger-1 flex flex-wrap gap-2">
               {profile.identity_labels.map((label) => (
                 <span
@@ -106,7 +106,7 @@ export default async function HomePage() {
               ))}
             </div>
 
-            <h1 className="hero-stagger-2 font-display text-5xl sm:text-6xl lg:text-[5.25rem] font-medium tracking-tight text-white leading-[0.98]">
+            <h1 className="hero-stagger-2 font-display text-[2.6rem] sm:text-6xl lg:text-[5.25rem] font-medium tracking-tight text-white leading-[0.98]">
               I TURN IDEAS INTO{' '}
               <span className="italic font-normal text-[#F7F4EE]">
                 EXPERIENCES.

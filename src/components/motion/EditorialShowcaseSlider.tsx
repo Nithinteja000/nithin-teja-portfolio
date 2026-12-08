@@ -102,7 +102,7 @@ export function EditorialShowcaseSlider({
           {projects.map((project, idx) => (
             <div
               key={`slide-${project.id}`}
-              className="w-full shrink-0 p-7 sm:p-10 grid gap-8 lg:grid-cols-12 lg:items-center"
+              className="w-full shrink-0 p-5 sm:p-10 grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-center"
             >
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-3">
@@ -114,7 +114,7 @@ export function EditorialShowcaseSlider({
                   </span>
                 </div>
 
-                <h3 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-white">
+                <h3 className="font-display text-2xl sm:text-5xl font-medium tracking-tight text-white">
                   {project.title}
                 </h3>
 
@@ -171,7 +171,7 @@ export function EditorialShowcaseSlider({
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Show slide ${idx + 1}: ${project.title}`}
                 aria-pressed={isCurrent}
-                className={`rounded-full px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.16em] transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] cursor-pointer ${
+                className={`min-h-[44px] rounded-full px-4 py-2 font-mono-label text-[11px] uppercase tracking-[0.16em] transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] cursor-pointer touch-manipulation ${
                   isCurrent
                     ? 'border border-white bg-[#2B251F] text-white'
                     : 'border border-white/22 bg-transparent text-[#EAE7E1] hover:border-white/60 hover:text-white'
@@ -188,7 +188,7 @@ export function EditorialShowcaseSlider({
             type="button"
             onClick={goPrev}
             aria-label="Previous project slide"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/28 bg-[#2B251F]/80 text-white hover:border-white active:scale-[0.95] transition-transform cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/28 bg-[#2B251F]/80 text-white hover:border-white active:scale-[0.95] transition-transform cursor-pointer touch-manipulation"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -196,7 +196,7 @@ export function EditorialShowcaseSlider({
             type="button"
             onClick={goNext}
             aria-label="Next project slide"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/28 bg-[#2B251F]/80 text-white hover:border-white active:scale-[0.95] transition-transform cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/28 bg-[#2B251F]/80 text-white hover:border-white active:scale-[0.95] transition-transform cursor-pointer touch-manipulation"
           >
             <ArrowRight className="h-4 w-4" />
           </button>

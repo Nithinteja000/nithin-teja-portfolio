@@ -73,7 +73,7 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search research notes, questions, or topics..."
               aria-label="Search research notes"
-              className="w-full rounded-xl border border-[#231E19]/20 bg-[#F4EFE6]/60 px-4 py-3 pl-10 text-sm text-[#231E19] placeholder:text-[#6B5F52] focus:border-[#6E5338] focus:outline-none"
+              className="w-full min-h-[44px] rounded-xl border border-[#231E19]/20 bg-[#F4EFE6]/60 px-4 py-3 pl-10 text-base sm:text-sm text-[#231E19] placeholder:text-[#6B5F52] focus:border-[#6E5338] focus:outline-none"
             />
           </div>
         </div>
@@ -153,7 +153,7 @@ export function ResearchExplorer({ items }: { items: ResearchItem[] }) {
               key={topic}
               type="button"
               onClick={() => setSelectedTopic(topic)}
-              className={`rounded-full px-4 py-2 font-mono-label text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+              className={`min-h-[44px] rounded-full px-4 py-2 font-mono-label text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer touch-manipulation ${
                 active
                   ? 'border border-[#231E19] bg-[#231E19] text-white'
                   : 'border border-[#231E19]/16 bg-[#FFFDF9] text-[#4D443B] hover:border-[#6E5338] hover:text-[#231E19]'

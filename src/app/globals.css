@@ -37,13 +37,15 @@ html {
   background-color: var(--void);
   color: var(--soft-white);
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background-color: var(--void);
   color: var(--soft-white);
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-display {

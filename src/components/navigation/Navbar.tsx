@@ -113,7 +113,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#2B251F]/90 text-white hover:border-[#DFC8A8] active:scale-[0.95] transition-transform duration-100"
+            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#2B251F]/90 text-white hover:border-[#DFC8A8] active:scale-[0.95] transition-transform duration-100 touch-manipulation"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -136,7 +136,7 @@ export function Navbar() {
                 <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#EAE7E1] mb-4">
                   Core Navigation
                 </p>
-                <ul className="space-y-3">
+                <ul className="space-y-1.5">
                   {NAV_ITEMS.map((item) => {
                     const active = isActive(item.href);
                     return (
@@ -144,7 +144,7 @@ export function Navbar() {
                         <Link
                           href={item.href}
                           onClick={() => setOpenForPath(null)}
-                          className={`block font-display text-2xl font-medium tracking-tight ${
+                          className={`flex min-h-[44px] items-center font-display text-2xl font-medium tracking-tight ${
                             active ? 'text-[#DFC8A8]' : 'text-white'
                           }`}
                         >
@@ -166,7 +166,7 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         onClick={() => setOpenForPath(null)}
-                        className="block rounded-xl border border-white/15 bg-[#2B251F]/80 px-3 py-2.5 font-mono-label text-xs uppercase tracking-wider text-white/90 hover:border-[#DFC8A8]/60"
+                        className="flex min-h-[44px] items-center rounded-xl border border-white/15 bg-[#2B251F]/80 px-3 py-2.5 font-mono-label text-xs uppercase tracking-wider text-white/90 hover:border-[#DFC8A8]/60"
                       >
                         {item.label}
                       </Link>
@@ -180,7 +180,7 @@ export function Navbar() {
               <Link
                 href="/collaboration"
                 onClick={() => setOpenForPath(null)}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#DFC8A8]/55 bg-[#2B251F] px-6 py-3.5 font-mono-label text-xs font-medium uppercase tracking-[0.16em] text-white"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#DFC8A8]/55 bg-[#2B251F] px-6 py-3.5 font-mono-label text-xs font-medium uppercase tracking-[0.16em] text-white"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#DFC8A8]" />
                 Let&apos;s Collaborate

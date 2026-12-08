@@ -1,12 +1,10 @@
 ﻿import Link from 'next/link';
-import { Download, ExternalLink, FileText, Mail } from 'lucide-react';
+import { ArrowRight, Download, ExternalLink, FileText, Mail, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { getContactSettings, getPublishedProfile } from '@/lib/data/portfolio';
 import { createPageMetadata } from '@/lib/seo/metadata';
 import { buildBreadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { JsonLdScript } from '@/components/seo/JsonLdScript';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { MagneticButton } from '@/components/ui/MagneticButton';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { HeroVisualShell } from '@/components/sections/HeroVisualShell';
 
@@ -35,60 +33,121 @@ export default async function ContactPage() {
           { name: 'Contact', path: '/contact' },
         ])}
       />
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#3C362F] via-[#2B251F] to-[#1E1A16]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-24 space-y-16">
+      <div className="relative overflow-hidden bg-[#080506] text-white">
+        {/* Obsidian & Crimson Atmospheric Glow strictly scoped to /contact */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(220,38,38,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(153,27,27,0.16),transparent_52%)]"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 py-14 sm:py-24 space-y-14 sm:space-y-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
-              <SectionHeader
-                eyebrow={`13 / ${SITE_CONFIG.microcopy.contact}`}
-                title="Something interesting starts with a conversation."
-                description="I'm always excited to meet people who think differently, explore boldly, and believe in building things that matter. Whether it's an opportunity, a project, a startup idea, a research direction, or just an interesting conversation — my inbox is open."
-                accent="cyan"
-              />
-              <div className="flex flex-wrap gap-3">
-                <MagneticButton
+              <div className="hero-stagger-1 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#12080A]/85 px-4 py-1.5 backdrop-blur-md">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[#EF4444] shadow-[0_0_10px_#EF4444]"
+                />
+                <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.22em] text-white/90">
+                  13 / {SITE_CONFIG.microcopy.contact}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <h1 className="hero-stagger-2 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.03] text-white">
+                  Something interesting starts with{' '}
+                  <span className="text-[#EF4444]">a conversation.</span>
+                </h1>
+                <p className="hero-stagger-3 text-base sm:text-lg leading-relaxed text-[#E5E0E0] max-w-2xl">
+                  I&apos;m always excited to meet people who think differently,
+                  explore boldly, and believe in building things that matter.
+                  Whether it&apos;s an opportunity, a project, a startup idea, a
+                  research direction, or just an interesting conversation — my
+                  inbox is open.
+                </p>
+              </div>
+
+              <div className="hero-stagger-3 flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.18em] text-[#EAE7E1]">
+                <MapPin className="h-4 w-4 shrink-0 text-[#EF4444]" />
+                <span>{SITE_CONFIG.contact.location}</span>
+              </div>
+
+              <div className="hero-stagger-4 flex flex-wrap gap-3">
+                <Link
                   href="/collaboration"
-                  variant="glass-emerald"
-                  cursorLabel={SITE_CONFIG.microcopy.collaboration}
-                  showDot
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#F87171]/45 bg-gradient-to-r from-[#DC2626] to-[#B91C1C] px-6 py-3 font-mono-label text-xs font-medium uppercase tracking-[0.16em] text-white shadow-[0_10px_28px_rgba(220,38,38,0.35)] transition-[transform,filter] duration-150 hover:brightness-110 active:scale-[0.97]"
                 >
-                  Let&apos;s Collaborate
-                </MagneticButton>
+                  Let&apos;s Collaborate <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono-label text-xs uppercase tracking-[0.14em] text-white hover:border-[#DFC8A8]"
+                  className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full border border-white/18 bg-[#12090B]/85 px-5 py-3 font-mono-label text-xs uppercase tracking-[0.14em] text-white backdrop-blur-md transition-colors hover:border-[#EF4444]/65"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#DFC8A8]" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#EF4444]" />
                   Email Me Directly
                 </a>
                 <a
                   href={contact.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono-label text-xs uppercase tracking-[0.14em] text-white hover:border-[#DFC8A8]"
+                  className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full border border-white/18 bg-[#12090B]/85 px-5 py-3 font-mono-label text-xs uppercase tracking-[0.14em] text-white backdrop-blur-md transition-colors hover:border-[#EF4444]/65"
                 >
-                  LinkedIn <ExternalLink className="h-3.5 w-3.5" />
+                  LinkedIn <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#EF4444]" />
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 h-64 sm:h-72 overflow-hidden rounded-2xl border border-white/16 bg-[#2B251F]/80">
-              <HeroVisualShell variant="contact" />
+            <div className="lg:col-span-5 space-y-4">
+              <div className="relative h-64 sm:h-72 overflow-hidden rounded-2xl border border-[#EF4444]/30 bg-[#100709]/90 shadow-[0_24px_60px_rgba(185,28,28,0.2)]">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_52%,rgba(8,5,6,0.68)_100%)]"
+                />
+                <HeroVisualShell variant="contact" />
+              </div>
+
+              {/* Crimson-accented frosted glass highlight cards */}
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="min-w-0 rounded-xl border border-white/14 bg-[#12080A]/85 p-3 sm:p-3.5 backdrop-blur-md">
+                  <p className="font-display text-lg sm:text-xl font-semibold text-[#F87171] leading-tight truncate">
+                    Open
+                  </p>
+                  <p className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#EAE7E1]">
+                    Inbox Status
+                  </p>
+                </div>
+                <div className="min-w-0 rounded-xl border border-white/14 bg-[#12080A]/85 p-3 sm:p-3.5 backdrop-blur-md">
+                  <p className="font-display text-lg sm:text-xl font-semibold text-[#F87171] leading-tight truncate">
+                    {resumeHref ? 'Ready' : 'CMS'}
+                  </p>
+                  <p className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#EAE7E1]">
+                    Resume PDF
+                  </p>
+                </div>
+                <div className="min-w-0 rounded-xl border border-white/14 bg-[#12080A]/85 p-3 sm:p-3.5 backdrop-blur-md">
+                  <p className="font-display text-lg sm:text-xl font-semibold text-[#F87171] leading-tight truncate">
+                    Direct
+                  </p>
+                  <p className="mt-1 font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#EAE7E1] truncate">
+                    {SITE_CONFIG.brandName}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="grid gap-10 lg:grid-cols-12">
+          <div className="grid gap-8 lg:gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <ContactForm />
+              <ContactForm theme="crimson" />
             </div>
 
             <aside className="lg:col-span-5 space-y-6">
-              <div className="glass-surface rounded-2xl p-6 space-y-4">
+              <div className="rounded-2xl border border-white/14 bg-[#11080A]/90 p-5 sm:p-6 space-y-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">
+                  <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#F87171]">
                     RESUME / CV
                   </span>
-                  <FileText className="h-4 w-4 text-[#DFC8A8]" />
+                  <FileText className="h-4 w-4 text-[#F87171]" />
                 </div>
                 {resumeHref ? (
                   <div className="space-y-3">
@@ -100,7 +159,7 @@ export default async function ContactPage() {
                       href={resumeHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="glass-pill inline-flex items-center gap-2 rounded-full border-[#DFC8A8]/45 bg-[#2B251F]/90 px-5 py-2.5 font-mono-label text-xs uppercase tracking-wider text-white"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#EF4444]/45 bg-[#1B0B0E] px-5 py-2.5 font-mono-label text-xs uppercase tracking-wider text-white transition-colors hover:border-[#EF4444] hover:bg-[#DC2626]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download Resume
@@ -112,7 +171,7 @@ export default async function ContactPage() {
                     the{' '}
                     <Link
                       href="/admin/media"
-                      className="text-[#DFC8A8] underline"
+                      className="text-[#FCA5A5] underline hover:text-white"
                     >
                       Admin Media CMS
                     </Link>
@@ -121,49 +180,49 @@ export default async function ContactPage() {
                 )}
               </div>
 
-              <div className="glass-surface rounded-2xl p-6 space-y-4">
-                <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#DFC8A8]">
+              <div className="rounded-2xl border border-white/14 bg-[#11080A]/90 p-5 sm:p-6 space-y-4 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                <p className="font-mono-label text-xs uppercase tracking-[0.2em] text-[#F87171]">
                   DIRECT CHANNELS
                 </p>
                 <ul className="space-y-3 text-sm">
-                  <li className="flex items-center justify-between border-b border-white/12 pb-2.5">
+                  <li className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 pb-2.5">
                     <span className="text-[#EAE7E1]">Email</span>
                     <a
                       href={`mailto:${contact.email}`}
-                      className="text-white hover:text-[#DFC8A8]"
+                      className="text-white hover:text-[#FCA5A5] break-all sm:break-normal"
                     >
                       {contact.email}
                     </a>
                   </li>
-                  <li className="flex items-center justify-between border-b border-white/12 pb-2.5">
+                  <li className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 pb-2.5">
                     <span className="text-[#EAE7E1]">GitHub</span>
                     <a
                       href={contact.github_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white hover:text-[#DFC8A8]"
+                      className="text-white hover:text-[#FCA5A5]"
                     >
                       github.com/Nithinteja000
                     </a>
                   </li>
-                  <li className="flex items-center justify-between border-b border-white/12 pb-2.5">
+                  <li className="flex flex-wrap items-center justify-between gap-1.5 border-b border-white/10 pb-2.5">
                     <span className="text-[#EAE7E1]">LinkedIn</span>
                     <a
                       href={contact.linkedin_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white hover:text-[#DFC8A8]"
+                      className="text-white hover:text-[#FCA5A5]"
                     >
                       ankam-nithin-teja
                     </a>
                   </li>
-                  <li className="flex items-center justify-between">
+                  <li className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-[#EAE7E1]">Instagram</span>
                     <a
                       href={contact.instagram_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white hover:text-[#DFC8A8]"
+                      className="text-white hover:text-[#FCA5A5]"
                     >
                       @{contact.instagram_handle}
                     </a>
@@ -171,11 +230,11 @@ export default async function ContactPage() {
                 </ul>
               </div>
 
-              <div className="glass-surface rounded-2xl border-[#DFC8A8]/30 p-6 space-y-2">
+              <div className="rounded-2xl border border-[#EF4444]/30 bg-gradient-to-br from-[#190A0D]/95 to-[#0D0608]/95 p-5 sm:p-6 space-y-2 backdrop-blur-md">
                 <p className="font-display text-xl font-medium text-white">
                   Let&apos;s make something worth remembering.
                 </p>
-                <p className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#DFC8A8]">
+                <p className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#FCA5A5]">
                   I turn ideas into experiences. Let&apos;s build the next one
                   together.
                 </p>

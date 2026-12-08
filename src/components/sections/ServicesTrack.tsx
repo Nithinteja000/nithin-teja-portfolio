@@ -55,7 +55,7 @@ export function ServicesTrack({ services }: { services: ServiceItem[] }) {
             }}
             transition={{ duration: reducedMotion ? 0 : 0.4, ease: 'easeOut' }}
           />
-          <div className="mt-5 grid gap-3 sm:grid-cols-4">
+          <div className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-4">
             {CHECKPOINTS.map((cp, idx) => {
               const active = idx === activeCheckpoint;
               return (
