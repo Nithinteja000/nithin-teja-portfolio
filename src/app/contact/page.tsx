@@ -1,4 +1,5 @@
-﻿import Link from 'next/link';
+﻿import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight, Download, ExternalLink, FileText, Mail, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { getContactSettings, getPublishedProfile } from '@/lib/data/portfolio';
@@ -6,7 +7,6 @@ import { createPageMetadata } from '@/lib/seo/metadata';
 import { buildBreadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { JsonLdScript } from '@/components/seo/JsonLdScript';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { HeroVisualShell } from '@/components/sections/HeroVisualShell';
 
 export const revalidate = 300;
 
@@ -37,10 +37,19 @@ export default async function ContactPage() {
         {/* Obsidian & Crimson Atmospheric Glow strictly scoped to /contact */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(220,38,38,0.22),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(153,27,27,0.16),transparent_52%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(220,38,38,0.24),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(153,27,27,0.18),transparent_52%)]"
         />
+        {/* Giant Crimson Backdrop Lettering inspired by reference UI */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 top-6 sm:top-10 flex justify-center overflow-hidden opacity-[0.16]"
+        >
+          <span className="font-display text-[4.5rem] sm:text-[8.5rem] lg:text-[11.5rem] font-bold uppercase tracking-[-0.03em] leading-none text-[#DC2626] whitespace-nowrap">
+            NITHINTEJA
+          </span>
+        </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 py-14 sm:py-24 space-y-14 sm:space-y-16">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 py-14 sm:py-20 space-y-14 sm:space-y-16">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="hero-stagger-1 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#12080A]/85 px-4 py-1.5 backdrop-blur-md">
@@ -98,12 +107,41 @@ export default async function ContactPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-4">
-              <div className="relative h-64 sm:h-72 overflow-hidden rounded-2xl border border-[#EF4444]/30 bg-[#100709]/90 shadow-[0_24px_60px_rgba(185,28,28,0.2)]">
+              <div className="group relative h-[380px] sm:h-[430px] lg:h-[460px] overflow-hidden rounded-2xl border border-[#EF4444]/35 bg-[#0A0406] shadow-[0_28px_70px_rgba(185,28,28,0.24)]">
+                {/* Crimson studio halo behind portrait */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_52%,rgba(8,5,6,0.68)_100%)]"
+                  className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_38%,rgba(220,38,38,0.32),transparent_65%)]"
                 />
-                <HeroVisualShell variant="contact" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute inset-x-0 top-4 z-0 flex justify-center overflow-hidden opacity-35"
+                >
+                  <span className="font-display text-6xl sm:text-7xl font-bold uppercase tracking-tight text-[#DC2626]">
+                    NITHIN
+                  </span>
+                </div>
+                <Image
+                  src="/images/nithin-contact-portrait.jpg"
+                  alt="Nithin Teja in a white shirt"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="relative z-10 object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#080506] via-transparent to-[#080506]/25"
+                />
+                <div className="pointer-events-none absolute inset-x-4 bottom-4 z-30 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#12080A]/85 px-3 py-1 font-mono-label text-[10px] uppercase tracking-[0.18em] text-white backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#EF4444]" />
+                    {SITE_CONFIG.fullName}
+                  </span>
+                  <span className="font-mono-label text-[10px] uppercase tracking-[0.18em] text-[#FCA5A5]">
+                    {SITE_CONFIG.contact.location}
+                  </span>
+                </div>
               </div>
 
               {/* Crimson-accented frosted glass highlight cards */}
